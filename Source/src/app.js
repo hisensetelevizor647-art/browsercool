@@ -46,21 +46,21 @@
     // ============================================================
     const I18N = {
         ru: {
-            newTab: 'Novaya vkladka', urlPlaceholder: 'Vvedite adres ili poiskovyy zapros',
-            skip: 'Propustit', minimize: 'Svernut', maximize: 'Razvernut',
-            restore: 'Vosstanovit', close: 'Zakryt', back: 'Nazad',
-            forward: 'Vpered', reload: 'Perezagruzit', home: 'Domoy',
-            sidebar: 'Bokovaya panel', copyUrl: 'Kopirovat URL', qrCode: 'QR-kod stranitsy',
-            bookmark: 'Dobavit v zakladki', clear: 'Ochistit',
-            frostMode: 'Frost Mode - Freeze Tabs', tabCount: 'Open tabs',
-            settingsApplied: 'Nastroyki primeneny', toggleMenu: 'Skryt/pokazat menu',
-            cmNewTab: 'Novaya vkladka', cmDuplicate: 'Dublirovat', cmPin: 'Zakrepit',
-            cmMute: 'Vyklyuchit zvuk', cmCloseOthers: 'Zakryt drugie',
-            cmCloseRight: 'Zakryt sprava', cmCloseTab: 'Zakryt vkladku',
-            menuNewTab: 'Novaya vkladka', menuNewWindow: 'Novoe okno', menuIncognito: 'Privatnoe okno',
-            menuHistory: 'Istoriya', menuBookmarks: 'Zakladki', menuDownloads: 'Zagruzki',
-            menuSettings: 'Nastroyki', menuFullscreen: 'Polnyy ekran', menuPrint: 'Pechat',
-            menuScreenshot: 'Skrinshot', menuAlwaysOnTop: 'Poverh vseh okon', installApp: 'Ustanovit kak app',
+            newTab: 'Новая вкладка', urlPlaceholder: 'Введите адрес или поисковый запрос',
+            skip: 'Пропустить', minimize: 'Свернуть', maximize: 'Развернуть',
+            restore: 'Восстановить', close: 'Закрыть', back: 'Назад',
+            forward: 'Вперёд', reload: 'Перезагрузить', home: 'Домой',
+            sidebar: 'Боковая панель', copyUrl: 'Копировать URL', qrCode: 'QR-код страницы',
+            bookmark: 'Добавить в закладки', clear: 'Очистить',
+            frostMode: 'Frost Mode — заморозка вкладок', tabCount: 'Открытые вкладки',
+            settingsApplied: 'Настройки применены', toggleMenu: 'Скрыть/показать меню',
+            cmNewTab: 'Новая вкладка', cmDuplicate: 'Дублировать', cmPin: 'Закрепить',
+            cmMute: 'Выключить звук', cmCloseOthers: 'Закрыть другие',
+            cmCloseRight: 'Закрыть справа', cmCloseTab: 'Закрыть вкладку',
+            menuNewTab: 'Новая вкладка', menuNewWindow: 'Новое окно', menuIncognito: 'Приватное окно',
+            menuHistory: 'История', menuBookmarks: 'Закладки', menuDownloads: 'Загрузки',
+            menuSettings: 'Настройки', menuFullscreen: 'Полный экран', menuPrint: 'Печать',
+            menuScreenshot: 'Скриншот', menuAlwaysOnTop: 'Поверх всех окон', installApp: 'Установить как приложение',
         },
         en: {
             newTab: 'New Tab', urlPlaceholder: 'Enter address or search query',
@@ -80,38 +80,38 @@
             menuScreenshot: 'Screenshot', menuAlwaysOnTop: 'Always on Top', installApp: 'Install App',
         },
         uk: {
-            newTab: 'Nova vkladka', urlPlaceholder: 'Vvedit adresu abo poshukovyi zapyt',
-            skip: 'Propustyty', minimize: 'Zgornuty', maximize: 'Rozgornuty',
-            restore: 'Vidnovyty', close: 'Zakryty', back: 'Nazad',
-            forward: 'Vpered', reload: 'Perezavantazhyty', home: 'Dodomu',
-            sidebar: 'Bichna panel', copyUrl: 'Kopiyuvaty URL', qrCode: 'QR-kod storinky',
-            bookmark: 'Dodaty v zakladky', clear: 'Ochystyty',
-            frostMode: 'Frost Mode - Freeze Tabs', tabCount: 'Open tabs',
-            settingsApplied: 'Nalashtuvannya zastosovano', toggleMenu: 'Skhovaty/pokazaty menu',
-            cmNewTab: 'Nova vkladka', cmDuplicate: 'Dublyuvaty', cmPin: 'Zakripyty',
-            cmMute: 'Vymknuty zvuk', cmCloseOthers: 'Zakryty inshi',
-            cmCloseRight: 'Zakryty pravoruch', cmCloseTab: 'Zakryty vkladku',
-            menuNewTab: 'Nova vkladka', menuNewWindow: 'Nove vikno', menuIncognito: 'Pryvatne vikno',
-            menuHistory: 'Istoriya', menuBookmarks: 'Zakladky', menuDownloads: 'Zavantazhennya',
-            menuSettings: 'Nalashtuvannya', menuFullscreen: 'Povnyy ekran', menuPrint: 'Druk',
-            menuScreenshot: 'Skrinshot', menuAlwaysOnTop: 'Poverh usih vikon', installApp: 'Vstanovyty yak app',
+            newTab: 'Нова вкладка', urlPlaceholder: 'Введіть адресу або пошуковий запит',
+            skip: 'Пропустити', minimize: 'Згорнути', maximize: 'Розгорнути',
+            restore: 'Відновити', close: 'Закрити', back: 'Назад',
+            forward: 'Вперед', reload: 'Перезавантажити', home: 'Додому',
+            sidebar: 'Бічна панель', copyUrl: 'Копіювати URL', qrCode: 'QR-код сторінки',
+            bookmark: 'Додати в закладки', clear: 'Очистити',
+            frostMode: 'Frost Mode — замороження вкладок', tabCount: 'Відкриті вкладки',
+            settingsApplied: 'Налаштування застосовано', toggleMenu: 'Сховати/показати меню',
+            cmNewTab: 'Нова вкладка', cmDuplicate: 'Дублювати', cmPin: 'Закріпити',
+            cmMute: 'Вимкнути звук', cmCloseOthers: 'Закрити інші',
+            cmCloseRight: 'Закрити праворуч', cmCloseTab: 'Закрити вкладку',
+            menuNewTab: 'Нова вкладка', menuNewWindow: 'Нове вікно', menuIncognito: 'Приватне вікно',
+            menuHistory: 'Історія', menuBookmarks: 'Закладки', menuDownloads: 'Завантаження',
+            menuSettings: 'Налаштування', menuFullscreen: 'Повний екран', menuPrint: 'Друк',
+            menuScreenshot: 'Скріншот', menuAlwaysOnTop: 'Поверх усіх вікон', installApp: 'Встановити як додаток',
         },
         sk: {
-            newTab: 'Nov\u00E1 karta', urlPlaceholder: 'Zadajte adresu alebo vyh\u013Ead\u00E1vac\u00ED dopyt',
-            skip: 'Presko\u010Di\u0165', minimize: 'Minimalizova\u0165', maximize: 'Maximalizova\u0165',
-            restore: 'Obnovi\u0165', close: 'Zatvori\u0165', back: 'Sp\u00E4\u0165',
-            forward: 'Vpred', reload: 'Obnovi\u0165', home: 'Domov',
-            sidebar: 'Bo\u010Dn\u00FD panel', copyUrl: 'Kop\u00EDrova\u0165 URL', qrCode: 'QR k\u00F3d str\u00E1nky',
-            bookmark: 'Prida\u0165 do z\u00E1lo\u017Eiek', clear: 'Vymaza\u0165',
-            frostMode: 'Frost Mode - Zmrazenie kariet', tabCount: 'Otvoren\u00FDch kariet',
-            settingsApplied: 'Nastavenia boli pou\u017Eit\u00E9', toggleMenu: 'Skry\u0165/zobrazi\u0165 menu',
-            cmNewTab: 'Nov\u00E1 karta', cmDuplicate: 'Duplikova\u0165', cmPin: 'Pripn\u00FA\u0165',
-            cmMute: 'Stlmi\u0165 zvuk', cmCloseOthers: 'Zatvori\u0165 ostatn\u00E9',
-            cmCloseRight: 'Zatvori\u0165 vpravo', cmCloseTab: 'Zatvori\u0165 kartu',
-            menuNewTab: 'Nov\u00E1 karta', menuNewWindow: 'Nov\u00E9 okno', menuIncognito: 'Anonymn\u00E9 okno',
-            menuHistory: 'Hist\u00F3ria', menuBookmarks: 'Z\u00E1lo\u017Eky', menuDownloads: 'Stiahnut\u00E9',
-            menuSettings: 'Nastavenia', menuFullscreen: 'Cel\u00E1 obrazovka', menuPrint: 'Tla\u010Di\u0165',
-            menuScreenshot: 'Sn\u00EDmka obrazovky', menuAlwaysOnTop: 'V\u017Edy navrchu', installApp: 'Nainstalovat ako app',
+            newTab: 'Nová karta', urlPlaceholder: 'Zadajte adresu alebo vyhľadávací dopyt',
+            skip: 'Preskočiť', minimize: 'Minimalizovať', maximize: 'Maximalizovať',
+            restore: 'Obnoviť', close: 'Zatvoriť', back: 'Späť',
+            forward: 'Vpred', reload: 'Obnoviť', home: 'Domov',
+            sidebar: 'Bočný panel', copyUrl: 'Kopírovať URL', qrCode: 'QR kód stránky',
+            bookmark: 'Pridať do záložiek', clear: 'Vymazať',
+            frostMode: 'Frost Mode - Zmrazenie kariet', tabCount: 'Otvorených kariet',
+            settingsApplied: 'Nastavenia boli použité', toggleMenu: 'Skryť/zobraziť menu',
+            cmNewTab: 'Nová karta', cmDuplicate: 'Duplikovať', cmPin: 'Pripnúť',
+            cmMute: 'Stlmiť zvuk', cmCloseOthers: 'Zatvoriť ostatné',
+            cmCloseRight: 'Zatvoriť vpravo', cmCloseTab: 'Zatvoriť kartu',
+            menuNewTab: 'Nová karta', menuNewWindow: 'Nové okno', menuIncognito: 'Anonymné okno',
+            menuHistory: 'História', menuBookmarks: 'Záložky', menuDownloads: 'Stiahnuté',
+            menuSettings: 'Nastavenia', menuFullscreen: 'Celá obrazovka', menuPrint: 'Tlačiť',
+            menuScreenshot: 'Snímka obrazovky', menuAlwaysOnTop: 'Vždy navrchu', installApp: 'Nainštalovať ako aplikáciu',
         }
     };
     Object.assign(I18N.ru, {
@@ -141,6 +141,23 @@
         updateOpenInstallerAction: '\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u043f\u0430\u043a\u0435\u0442',
         updateMetaReadyMac: '\u041e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u043f\u0430\u043a\u0435\u0442 \u0438 \u043f\u0435\u0440\u0435\u0442\u044f\u043d\u0438\u0442\u0435 Olewser \u0432 Applications',
         updateManualInstallMac: 'macOS package opened. Move Olewser to Applications and restart.',
+        toggleVerticalTabs: 'Сховати/показати панель вкладок',
+        collapseVerticalTabs: 'Згорнути панель вкладок',
+        toggleQuickbar: 'Сховати/показати верхню панель',
+        hideQuickbar: 'Сховати панель',
+        addQuickSite: 'Додати сайт',
+        connectionInfo: 'Інформація про зʼєднання',
+        aiModeTip: 'Olewser AI Mode',
+        pulseTip: 'Pulse — моніторинг',
+        aiAgentTip: 'OleksandrAi',
+        voiceModeTip: 'Голосовий режим (Olewser Voice)',
+        screenshotTip: 'Скріншот',
+        downloadsTip: 'Завантаження',
+        menuTip: 'Меню',
+        zoomReset: 'Скинути масштаб',
+        readingList: 'Список читання',
+        commandPlaceholder: 'Команда або пошук...',
+        adblockAggressiveTip: 'Агресивне блокування реклами',
     });
     Object.assign(I18N.en, {
         notes: 'Notes',
@@ -169,6 +186,23 @@
         updateOpenInstallerAction: 'Open package',
         updateMetaReadyMac: 'Open the package and move Olewser to Applications',
         updateManualInstallMac: 'macOS package opened. Move Olewser to Applications and restart.',
+        toggleVerticalTabs: 'Сховати/показати панель вкладок',
+        collapseVerticalTabs: 'Згорнути панель вкладок',
+        toggleQuickbar: 'Сховати/показати верхню панель',
+        hideQuickbar: 'Сховати панель',
+        addQuickSite: 'Додати сайт',
+        connectionInfo: 'Інформація про зʼєднання',
+        aiModeTip: 'Olewser AI Mode',
+        pulseTip: 'Pulse — моніторинг',
+        aiAgentTip: 'OleksandrAi',
+        voiceModeTip: 'Голосовий режим (Olewser Voice)',
+        screenshotTip: 'Скріншот',
+        downloadsTip: 'Завантаження',
+        menuTip: 'Меню',
+        zoomReset: 'Скинути масштаб',
+        readingList: 'Список читання',
+        commandPlaceholder: 'Команда або пошук...',
+        adblockAggressiveTip: 'Агресивне блокування реклами',
     });
     Object.assign(I18N.uk, {
         notes: '\u041d\u043e\u0442\u0430\u0442\u043a\u0438',
@@ -197,6 +231,23 @@
         updateOpenInstallerAction: '\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0438 \u043f\u0430\u043a\u0435\u0442',
         updateMetaReadyMac: '\u0412\u0456\u0434\u043a\u0440\u0438\u0439\u0442\u0435 \u043f\u0430\u043a\u0435\u0442 \u0456 \u043f\u0435\u0440\u0435\u0442\u044f\u0433\u043d\u0456\u0442\u044c Olewser \u0432 Applications',
         updateManualInstallMac: 'macOS package opened. Move Olewser to Applications and restart.',
+        toggleVerticalTabs: 'Сховати/показати панель вкладок',
+        collapseVerticalTabs: 'Згорнути панель вкладок',
+        toggleQuickbar: 'Сховати/показати верхню панель',
+        hideQuickbar: 'Сховати панель',
+        addQuickSite: 'Додати сайт',
+        connectionInfo: 'Інформація про зʼєднання',
+        aiModeTip: 'Olewser AI Mode',
+        pulseTip: 'Pulse — моніторинг',
+        aiAgentTip: 'OleksandrAi',
+        voiceModeTip: 'Голосовий режим (Olewser Voice)',
+        screenshotTip: 'Скріншот',
+        downloadsTip: 'Завантаження',
+        menuTip: 'Меню',
+        zoomReset: 'Скинути масштаб',
+        readingList: 'Список читання',
+        commandPlaceholder: 'Команда або пошук...',
+        adblockAggressiveTip: 'Агресивне блокування реклами',
     });
     Object.assign(I18N.sk, {
         notes: '\u0050\u006f\u007a\u006e\u00e1\u006d\u006b\u0079',
@@ -225,6 +276,23 @@
         updateOpenInstallerAction: '\u004f\u0074\u0076\u006f\u0072\u0069\u0165 \u0062\u0061\u006c\u00ed\u006b',
         updateMetaReadyMac: '\u004f\u0074\u0076\u006f\u0072\u0074\u0065 \u0062\u0061\u006c\u00ed\u006b \u0061 \u0070\u0072\u0065\u0073\u0075\u0148\u0074\u0065 Olewser \u0064\u006f Applications',
         updateManualInstallMac: 'macOS package opened. Move Olewser to Applications and restart.',
+        toggleVerticalTabs: 'Сховати/показати панель вкладок',
+        collapseVerticalTabs: 'Згорнути панель вкладок',
+        toggleQuickbar: 'Сховати/показати верхню панель',
+        hideQuickbar: 'Сховати панель',
+        addQuickSite: 'Додати сайт',
+        connectionInfo: 'Інформація про зʼєднання',
+        aiModeTip: 'Olewser AI Mode',
+        pulseTip: 'Pulse — моніторинг',
+        aiAgentTip: 'OleksandrAi',
+        voiceModeTip: 'Голосовий режим (Olewser Voice)',
+        screenshotTip: 'Скріншот',
+        downloadsTip: 'Завантаження',
+        menuTip: 'Меню',
+        zoomReset: 'Скинути масштаб',
+        readingList: 'Список читання',
+        commandPlaceholder: 'Команда або пошук...',
+        adblockAggressiveTip: 'Агресивне блокування реклами',
     });
 
     function normalizeLanguageCode(lang) {
@@ -282,6 +350,30 @@
         document.getElementById('find-prev')?.setAttribute('title', t('findPrev'));
         document.getElementById('find-next')?.setAttribute('title', t('findNext'));
         document.getElementById('find-close')?.setAttribute('title', t('findClose'));
+        document.getElementById('btn-vertical-tabs-toggle')?.setAttribute('title', t('toggleVerticalTabs'));
+        document.getElementById('btn-vertical-tabs-collapse')?.setAttribute('title', t('collapseVerticalTabs'));
+        document.getElementById('btn-toggle-quickbar')?.setAttribute('title', t('toggleQuickbar'));
+        document.getElementById('quick-access-hide')?.setAttribute('title', t('hideQuickbar'));
+        document.getElementById('quick-access-add')?.setAttribute('title', t('addQuickSite'));
+        document.getElementById('security-icon')?.setAttribute('title', t('connectionInfo'));
+        document.getElementById('btn-ai-mode')?.setAttribute('title', t('aiModeTip'));
+        document.getElementById('btn-frost')?.setAttribute('title', t('frostMode'));
+        document.getElementById('btn-pulse')?.setAttribute('title', t('pulseTip'));
+        document.getElementById('btn-ai')?.setAttribute('title', t('aiAgentTip'));
+        document.getElementById('btn-voice-mode')?.setAttribute('title', t('voiceModeTip'));
+        document.getElementById('btn-screenshot')?.setAttribute('title', t('screenshotTip'));
+        document.getElementById('btn-downloads')?.setAttribute('title', t('downloadsTip'));
+        document.getElementById('btn-menu')?.setAttribute('title', t('menuTip'));
+        document.getElementById('zoom-reset')?.setAttribute('title', t('zoomReset'));
+        document.querySelector('.sidebar-tab[data-panel="bookmarks"]')?.setAttribute('title', t('menuBookmarks'));
+        document.querySelector('.sidebar-tab[data-panel="history"]')?.setAttribute('title', t('menuHistory'));
+        document.querySelector('.sidebar-tab[data-panel="downloads"]')?.setAttribute('title', t('menuDownloads'));
+        document.querySelector('.sidebar-tab[data-panel="notes"]')?.setAttribute('title', t('notes'));
+        document.querySelector('.sidebar-tab[data-panel="readinglist"]')?.setAttribute('title', t('readingList'));
+        document.querySelector('.sidebar-tab[data-panel="settings"]')?.setAttribute('title', t('menuSettings'));
+        document.getElementById('pulse-close')?.setAttribute('title', t('close'));
+        const cmdInput = document.getElementById('command-input');
+        if (cmdInput) cmdInput.placeholder = t('commandPlaceholder');
         renderAppUpdateBanner();
     }
 
@@ -294,6 +386,20 @@
         tabsContainer: $('#tabs-container'),
         tabStrip: $('#tab-strip'),
         tabCounter: $('#tab-counter'),
+        tabSwitcherSearch: $('#tab-switcher-search'),
+        verticalTabsSidebar: $('#vertical-tabs-sidebar'),
+        verticalTabsSlot: $('#vertical-tabs-slot'),
+        btnVerticalTabsToggle: $('#btn-vertical-tabs-toggle'),
+        btnVerticalTabsCollapse: $('#btn-vertical-tabs-collapse'),
+        vtabsCountBadge: $('#vtabs-count-badge'),
+        btnAiMode: $('#btn-ai-mode'),
+        btnVoiceMode: $('#btn-voice-mode'),
+        voiceLivePopover: $('#voice-live-popover'),
+        voiceLiveFrame: $('#voice-live-frame'),
+        btnToggleQuickbar: $('#btn-toggle-quickbar'),
+        quickAccessHide: $('#quick-access-hide'),
+        windowControls: $('.window-controls'),
+        titlebar: $('#titlebar'),
         tabSwitcherPanel: $('#tab-switcher-panel'),
         tabSwitcherList: $('#tab-switcher-list'),
         tabSwitcherCount: $('#tab-switcher-count'),
@@ -420,6 +526,15 @@
     }
     function settingsUrl() {
         return `file://${window.location.pathname.replace(/[^/\\]*$/, '')}settings.html`.replace(/\\/g, '/');
+    }
+    function aiModeUrl(query = '') {
+        const theme = state.settings.theme || 'dark';
+        const q = String(query || '').trim();
+        return `file://${window.location.pathname.replace(/[^/\\]*$/, '')}aimode.html?theme=${theme}${q ? '&q=' + encodeURIComponent(q) : ''}`.replace(/\\/g, '/');
+    }
+    function voiceLiveUrl() {
+        const theme = state.settings.theme || 'dark';
+        return `file://${window.location.pathname.replace(/[^/\\]*$/, '')}voice-live.html?theme=${theme}`.replace(/\\/g, '/');
     }
 
     const QUICK_ACCESS_STORAGE_KEY = 'olewser.quickAccessSites';
@@ -1013,8 +1128,8 @@
       <div class="tab-loading" id="tab-load-${tab.id}"></div>
       <img class="tab-favicon" id="tab-fav-${tab.id}" src="${tab.favicon || ''}" onerror="this.style.display='none'" style="${tab.favicon ? '' : 'display:none'}">
       <span class="tab-title" id="tab-title-${tab.id}">${tab.title}</span>
-      <span class="tab-audio" id="tab-audio-${tab.id}" title="${t('cmMute')}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg></span>
-      <span class="tab-close" id="tab-close-${tab.id}" title="${t('close')}"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+      <span class="tab-audio" id="tab-audio-${tab.id}" title="${t('cmMute')}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4V5z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="tab-close" id="tab-close-${tab.id}" title="${t('close')}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     `;
         el.addEventListener('click', (e) => {
             if (e.target.closest('.tab-close')) { closeTab(tab.id); return; }
@@ -1035,6 +1150,11 @@
         const strip = dom.tabStrip;
         const el = document.getElementById('tab-el-' + id);
         if (!strip || !el) return;
+
+        if (document.body.classList.contains('vertical-tabs-mode')) {
+            el.scrollIntoView({ block: 'nearest', behavior });
+            return;
+        }
 
         const reserveRight = (dom.btnNewTab?.offsetWidth || 0) + 14;
         const currentLeft = strip.scrollLeft;
@@ -1068,7 +1188,7 @@
             if (tab.sleeping) {
                 wakeTab(id);
             }
-            dom.urlInput.value = tab.url && !tab.url.includes('newtab.html') ? tab.url : '';
+            dom.urlInput.value = tab.url && !tab.url.includes('newtab.html') && !tab.url.includes('aimode.html') && !tab.url.includes('voice-live.html') ? tab.url : '';
             dom.btnBack.disabled = !tab.canGoBack;
             dom.btnForward.disabled = !tab.canGoForward;
             updateSecurityIcon(tab.url);
@@ -1117,8 +1237,8 @@
             const el = document.getElementById('tab-audio-' + id);
             if (el) {
                 el.innerHTML = t.muted
-                    ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
-                    : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>';
+                    ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4V5z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M22 9l-6 6M16 9l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                    : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4V5z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
             }
         }
     }
@@ -1205,7 +1325,10 @@
         refreshTabSwitcherIfOpen();
     }
     function updateTabCounter() {
-        dom.tabCounter.textContent = state.tabs.length;
+        const numEl = document.getElementById('tab-counter-num');
+        if (numEl) numEl.textContent = String(state.tabs.length);
+        else if (dom.tabCounter) dom.tabCounter.textContent = String(state.tabs.length);
+        if (dom.vtabsCountBadge) dom.vtabsCountBadge.textContent = String(state.tabs.length);
         refreshTabSwitcherIfOpen();
     }
 
@@ -1233,17 +1356,25 @@
     function renderTabSwitcherList() {
         if (!dom.tabSwitcherList) return;
         dom.tabSwitcherList.innerHTML = '';
-        if (dom.tabSwitcherCount) dom.tabSwitcherCount.textContent = String(state.tabs.length);
+        const query = (dom.tabSwitcherSearch?.value || '').trim().toLowerCase();
+        const filtered = query
+            ? state.tabs.filter((tab) => {
+                const title = (tab.title || t('newTab') || '').toLowerCase();
+                const url = (tab.url || getTabSwitcherUrlLabel(tab) || '').toLowerCase();
+                return title.includes(query) || url.includes(query);
+            })
+            : state.tabs;
+        if (dom.tabSwitcherCount) dom.tabSwitcherCount.textContent = String(filtered.length);
 
-        if (!state.tabs.length) {
+        if (!filtered.length) {
             const empty = document.createElement('div');
             empty.className = 'tab-switcher-empty';
-            empty.textContent = 'No tabs';
+            empty.textContent = query ? 'No matching tabs' : 'No tabs';
             dom.tabSwitcherList.appendChild(empty);
             return;
         }
 
-        state.tabs.forEach((tab) => {
+        filtered.forEach((tab) => {
             const item = document.createElement('div');
             item.className = 'tab-switcher-item' + (tab.id === state.activeTabId ? ' active' : '');
             item.dataset.tabId = tab.id;
@@ -1278,6 +1409,17 @@
             textWrap.appendChild(url);
             item.appendChild(textWrap);
 
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'tab-switcher-item-close';
+            closeBtn.title = t('close') || 'Close';
+            closeBtn.textContent = '×';
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeTab(tab.id);
+            });
+            item.appendChild(closeBtn);
+
             item.addEventListener('click', () => {
                 switchTab(tab.id);
                 hideTabSwitcherPanel();
@@ -1294,6 +1436,7 @@
 
     let _tabSwitcherOutsideHandler = null;
     let _tabSwitcherBlurHandler = null;
+    let _tabSwitcherKeyHandler = null;
 
     function showTabSwitcherPanel() {
         if (!dom.tabSwitcherPanel || !dom.tabCounter) return;
@@ -1301,8 +1444,17 @@
         dom.pulsePanel.style.display = 'none';
         if (dom.downloadsPanel) dom.downloadsPanel.style.display = 'none';
 
+        if (dom.tabSwitcherSearch) dom.tabSwitcherSearch.value = '';
         renderTabSwitcherList();
         dom.tabSwitcherPanel.style.display = '';
+        dom.tabCounter.classList.add('open');
+
+        const activeItem = dom.tabSwitcherList?.querySelector('.tab-switcher-item.active');
+        if (activeItem) activeItem.scrollIntoView({ block: 'nearest' });
+
+        if (dom.tabSwitcherSearch) {
+            setTimeout(() => dom.tabSwitcherSearch?.focus(), 0);
+        }
 
         const anchor = dom.tabCounter.getBoundingClientRect();
         const bw = document.body.clientWidth;
@@ -1330,6 +1482,15 @@
             document.addEventListener('click', _tabSwitcherOutsideHandler, true);
         }, 0);
 
+        if (_tabSwitcherKeyHandler) document.removeEventListener('keydown', _tabSwitcherKeyHandler);
+        _tabSwitcherKeyHandler = (e) => {
+            if (e.key === 'Escape' && isTabSwitcherVisible()) {
+                e.preventDefault();
+                hideTabSwitcherPanel();
+            }
+        };
+        document.addEventListener('keydown', _tabSwitcherKeyHandler);
+
         if (_tabSwitcherBlurHandler) window.removeEventListener('blur', _tabSwitcherBlurHandler);
         _tabSwitcherBlurHandler = () => hideTabSwitcherPanel();
         window.addEventListener('blur', _tabSwitcherBlurHandler);
@@ -1338,15 +1499,47 @@
     function hideTabSwitcherPanel() {
         if (!dom.tabSwitcherPanel) return;
         dom.tabSwitcherPanel.style.display = 'none';
+        if (dom.tabCounter) dom.tabCounter.classList.remove('open');
         if (_tabSwitcherOutsideHandler) {
             document.removeEventListener('mousedown', _tabSwitcherOutsideHandler, true);
             document.removeEventListener('click', _tabSwitcherOutsideHandler, true);
             _tabSwitcherOutsideHandler = null;
         }
+        if (_tabSwitcherKeyHandler) {
+            document.removeEventListener('keydown', _tabSwitcherKeyHandler);
+            _tabSwitcherKeyHandler = null;
+        }
         if (_tabSwitcherBlurHandler) {
             window.removeEventListener('blur', _tabSwitcherBlurHandler);
             _tabSwitcherBlurHandler = null;
         }
+    }
+
+    function applyVerticalTabsMode(enabled) {
+        const isEnabled = !!enabled;
+        document.body.classList.toggle('vertical-tabs-mode', isEnabled);
+        if (!dom.tabStrip) return;
+        if (isEnabled && dom.verticalTabsSlot) {
+            if (dom.tabStrip.parentElement !== dom.verticalTabsSlot) {
+                dom.verticalTabsSlot.appendChild(dom.tabStrip);
+            }
+            const collapsed = localStorage.getItem('olewser_vtabs_collapsed') === '1';
+            document.body.classList.toggle('vertical-tabs-collapsed', collapsed);
+        } else {
+            document.body.classList.remove('vertical-tabs-collapsed');
+            if (dom.titlebar && dom.tabStrip.parentElement !== dom.titlebar) {
+                if (dom.windowControls && dom.windowControls.parentElement === dom.titlebar) {
+                    dom.titlebar.insertBefore(dom.tabStrip, dom.windowControls);
+                } else {
+                    dom.titlebar.appendChild(dom.tabStrip);
+                }
+            }
+        }
+    }
+
+    function toggleVerticalTabsCollapsed() {
+        const collapsed = document.body.classList.toggle('vertical-tabs-collapsed');
+        localStorage.setItem('olewser_vtabs_collapsed', collapsed ? '1' : '0');
     }
 
     function toggleTabSwitcherPanel() {
@@ -1440,7 +1633,7 @@
                 return;
             }
             if (state.activeTabId === id) {
-                dom.urlInput.value = e.url.includes('newtab.html') ? '' : e.url;
+                dom.urlInput.value = (e.url.includes('newtab.html') || e.url.includes('aimode.html') || e.url.includes('voice-live.html')) ? '' : e.url;
                 updateSecurityIcon(e.url);
                 renderQuickAccess();
             }
@@ -1788,26 +1981,26 @@
                 noReadingList: 'Zoznam na citanie je prazdny'
             },
             uk: {
-                bookmarks: 'Zakladky',
-                noBookmarks: 'Nemaye zakladok',
-                history: 'Istoriya',
-                empty: 'Pusto',
-                clearAll: 'Ochystyty vse',
-                clear: 'Ochystyty',
-                today: 'Sohodni',
-                yesterday: 'Vchora',
-                delete: 'Vydalyty',
-                clearHistoryConfirm: 'Ochystyty vsyu istoriyu?',
-                cleared: 'Ochyscheno',
-                historyCleared: 'Istoriyu ochyscheno',
-                downloads: 'Zavantazhennya',
-                noDownloads: 'Nemae zavantazhen',
-                notes: 'Notatky',
-                notePlaceholder: 'Napyshit notatku...',
-                saveNote: 'Zberehty notatku',
-                noteSaved: 'Notatku zberezheno',
-                readingList: 'Na potim',
-                noReadingList: 'Spysok porozhniy'
+                bookmarks: 'Закладки',
+                noBookmarks: 'Немає закладок',
+                history: 'Історія',
+                empty: 'Порожньо',
+                clearAll: 'Очистити все',
+                clear: 'Очистити',
+                today: 'Сьогодні',
+                yesterday: 'Вчора',
+                delete: 'Видалити',
+                clearHistoryConfirm: 'Очистити всю історію?',
+                cleared: 'Очищено',
+                historyCleared: 'Історію очищено',
+                downloads: 'Завантаження',
+                noDownloads: 'Немає завантажень',
+                notes: 'Нотатки',
+                notePlaceholder: 'Напишіть нотатку...',
+                saveNote: 'Зберегти нотатку',
+                noteSaved: 'Нотатку збережено',
+                readingList: 'На потім',
+                noReadingList: 'Список порожній'
             },
             ru: {
                 bookmarks: 'Zakladki',
@@ -2020,28 +2213,28 @@
     // ICONS (SVG Helpers)
     // ============================================================
     const ICONS = {
-        settings: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        history: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M3 3v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7v5l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        download: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        bookmark: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        newTab: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        close: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        menu: '<svg viewBox="0 0 24 24" fill="none" class="icon"><circle cx="12" cy="12" r="1" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="5" r="1" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="19" r="1" stroke="currentColor" stroke-width="2"/></svg>',
-        search: '<svg viewBox="0 0 24 24" fill="none" class="icon"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-        print: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M6 9V2h12v7" stroke="currentColor" stroke-width="2"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="2"/><path d="M6 14h12v8H6z" stroke="currentColor" stroke-width="2"/></svg>',
-        screenshot: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="2"/></svg>',
-        pwa: '<svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="5" y="3" width="14" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M9 7h6M12 11v6M9 14h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-        incognito: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M3 7V5h18v2M5 11l4 9h6l4-9M12 11V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', // simplified glasses
-        fullscreen: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        note: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="2"/><path d="M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-        exit: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2"/><path d="M16 17l5-5-5-5" stroke="currentColor" stroke-width="2"/><path d="M21 12H9" stroke="currentColor" stroke-width="2"/></svg>',
-        pin: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M12 17v5" stroke="currentColor" stroke-width="2"/><path d="M9 2v6l-2 2v2h12v-2l-2-2V2" stroke="currentColor" stroke-width="2"/></svg>',
-        mute: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="2"/><path d="M23 9l-6 6M17 9l6 6" stroke="currentColor" stroke-width="2"/></svg>',
-        sound: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="2"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" stroke="currentColor" stroke-width="2"/></svg>',
-        copy: '<svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/></svg>',
-        qr: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" stroke="currentColor" stroke-width="2"/></svg>',
-        duplicate: '<svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/></svg>',
-        window: '<svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/></svg>',
+        settings: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/><path d="M2 12.88v-1.76c0-1.04.85-1.9 1.9-1.9 1.81 0 2.55-1.28 1.64-2.85-.52-.9-.21-2.07.7-2.59l1.73-.99c.79-.47 1.81-.19 2.28.6l.11.19c.9 1.57 2.38 1.57 3.29 0l.11-.19c.47-.79 1.49-1.07 2.28-.6l1.73.99c.91.52 1.22 1.69.7 2.59-.91 1.57-.17 2.85 1.64 2.85 1.04 0 1.9.85 1.9 1.9v1.76c0 1.04-.85 1.9-1.9 1.9-1.81 0-2.55 1.28-1.64 2.85.52.9.21 2.07-.7 2.59l-1.73.99c-.79.47-1.81.19-2.28-.6l-.11-.19c-.9-1.57-2.38-1.57-3.29 0l-.11.19c-.47.79-1.49 1.07-2.28.6l-1.73-.99c-.91-.52-1.22-1.69-.7-2.59.91-1.57.17-2.85-1.64-2.85A1.9 1.9 0 0 1 2 12.88z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        history: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        download: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        bookmark: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M16.82 2H7.18C5.05 2 3.32 3.74 3.32 5.86v14.09c0 1.8 1.29 2.56 2.87 1.69l4.88-2.71c.52-.29 1.36-.29 1.87 0l4.88 2.71c1.58.88 2.87.12 2.87-1.69V5.86C20.68 3.74 18.95 2 16.82 2z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M8.5 8.5h7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        newTab: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M12 5v14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M5 12h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        close: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M6 6l12 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        menu: '<svg viewBox="0 0 24 24" fill="none" class="icon"><circle cx="12" cy="5.5" r="1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle opacity="0.4" cx="12" cy="12" r="1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18.5" r="1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        search: '<svg viewBox="0 0 24 24" fill="none" class="icon"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        print: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M6 18H4a2 2 0 0 1-2-2v-5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v5a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M7 8V3h10v5M7 15h10v6H7v-6z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        screenshot: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M19 6h-2.18l-1.11-1.66A2.5 2.5 0 0 0 13.63 3h-3.26c-.84 0-1.62.42-2.08 1.34L7.18 6H5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle opacity="0.4" cx="12" cy="13.5" r="3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        pwa: '<svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="5" y="2" width="14" height="20" rx="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M12 9v6M9 12h6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        incognito: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M3 10h18M6 10l1.6-4.8A2 2 0 0 1 9.5 4h5a2 2 0 0 1 1.9 1.2L18 10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="16" r="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M11 16h2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>', // simplified glasses
+        fullscreen: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M9 3H5a2 2 0 0 0-2 2v4m12-6h4a2 2 0 0 1 2 2v4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M3 15v4a2 2 0 0 0 2 2h4m12-6v4a2 2 0 0 1-2 2h-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        note: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M14 2H7a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8l-6-6z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        exit: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        pin: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M12 14v7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        mute: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M11 5L6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4V5z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M22 9l-6 6M16 9l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        sound: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M11 5L6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4V5z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        copy: '<svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="9" y="9" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M5 15H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        qr: '<svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M14 14h3v3h-3zM18 18h3v3h-3z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        duplicate: '<svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="9" y="9" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M5 15H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        window: '<svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M3 9h18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     };
 
     // ============================================================
@@ -2065,6 +2258,7 @@
             { label: t('menuFullscreen'), icon: ICONS.fullscreen, kbd: 'F11', action: () => window.olewser.window.fullscreen() },
             { separator: true },
             { label: t('menuSettings'), icon: ICONS.settings, action: () => createTab(settingsUrl(), { title: t('menuSettings') }) },
+            { label: state.settings.verticalTabs ? '✓ Vertical tabs' : 'Vertical tabs', icon: ICONS.window, action: () => { state.settings.verticalTabs = !state.settings.verticalTabs; window.olewser.settings.save(state.settings); applySettings(); } },
             { separator: true },
             { label: t('quit'), icon: ICONS.exit, action: () => window.olewser.window.close(), danger: true },
         ];
@@ -2083,9 +2277,10 @@
             { separator: true },
             { label: tab?.pinned ? t('unpin') : t('cmPin'), icon: ICONS.pin, action: () => pinTab(tabId) },
             { label: tab?.muted ? t('unmute') : t('cmMute'), icon: tab?.muted ? ICONS.sound : ICONS.mute, action: () => toggleMute(tabId) },
+            { label: state.settings.verticalTabs ? '✓ Vertical tabs' : 'Vertical tabs', icon: ICONS.window, action: () => { state.settings.verticalTabs = !state.settings.verticalTabs; window.olewser.settings.save(state.settings); applySettings(); } },
             { separator: true },
             { label: t('cmCloseOthers'), icon: ICONS.close, action: () => { state.tabs.filter(x => x.id !== tabId && !x.pinned).forEach(x => closeTab(x.id)); } },
-            { label: t('cmCloseRight'), icon: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M13 5l7 7-7 7M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>', action: () => { const idx = state.tabs.findIndex(x => x.id === tabId); state.tabs.slice(idx + 1).filter(x => !x.pinned).forEach(x => closeTab(x.id)); } },
+            { label: t('cmCloseRight'), icon: '<svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M5 12h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>', action: () => { const idx = state.tabs.findIndex(x => x.id === tabId); state.tabs.slice(idx + 1).filter(x => !x.pinned).forEach(x => closeTab(x.id)); } },
             { separator: true },
             { label: t('cmCloseTab'), icon: ICONS.close, action: () => closeTab(tabId), danger: true },
         ]);
@@ -2284,11 +2479,11 @@
 
     function getFileIcon(typeClass) {
         switch (typeClass) {
-            case 'exe': return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4"/></svg>';
-            case 'zip': return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 22H4a2 2 0 01-2-2V4a2 2 0 012-2h16a2 2 0 012 2v16a2 2 0 01-2 2z"/><path d="M12 2v20M9 5h3M12 8h3M9 11h3M12 14h3"/></svg>';
-            case 'media': return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>';
-            case 'image': return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><path d="M21 15l-5-5L5 21"/></svg>';
-            default: return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+            case 'exe': return '<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="2" width="16" height="20" rx="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M8 7h8M8 11h8M8 15h4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            case 'zip': return '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="2" width="18" height="20" rx="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M12 2v20M9 6h3M12 9h3M9 12h3M12 15h3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            case 'media': return '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M10 8.5l6 3.5-6 3.5v-7z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            case 'image': return '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle opacity="0.4" cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M21 15l-4.5-4.5L7 20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            default: return '<svg viewBox="0 0 24 24" fill="none"><path d="M14 2H7a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8l-6-6z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M14 2v6h6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         }
     }
 
@@ -2440,6 +2635,16 @@
     // ============================================================
     // SETTINGS
     // ============================================================
+    function applyQuickbarHidden(hidden, persist = true) {
+        const isHidden = !!hidden;
+        document.body.classList.toggle('quickbar-hidden', isHidden);
+        try { localStorage.setItem('olewser_quickbar_hidden', isHidden ? '1' : '0'); } catch {}
+        if (persist) {
+            state.settings.quickbarHidden = isHidden;
+            try { window.olewser?.settings?.save?.({ ...state.settings, quickbarHidden: isHidden }); } catch {}
+        }
+    }
+
     function applySettings() {
         const s = state.settings;
         // Theme
@@ -2452,7 +2657,7 @@
             if (wv) {
                 try {
                     const url = wv.getURL ? wv.getURL() : (wv.src || '');
-                    if (url.includes('newtab.html') || url.includes('settings.html')) {
+                    if (url.includes('newtab.html') || url.includes('settings.html') || url.includes('aimode.html') || url.includes('voice-live.html')) {
                         wv.executeJavaScript(`
                             document.documentElement.setAttribute('data-theme', '${theme}');
                         `).catch(() => { });
@@ -2468,6 +2673,9 @@
         document.documentElement.lang = s.language;
         // Bookmarks bar
         dom.bookmarksBar.style.display = s.showBookmarksBar ? '' : 'none';
+        // Vertical tabs
+        applyVerticalTabsMode(!!s.verticalTabs);
+        applyQuickbarHidden(!!s.quickbarHidden, false);
         // Density
         if (s.density === 'compact') {
             document.documentElement.style.setProperty('--titlebar-h', '34px');
@@ -2598,9 +2806,146 @@
 
         dom.btnNewTab.addEventListener('click', () => openNewTabFromUser());
         dom.tabStrip.addEventListener('dblclick', (e) => { if (!e.target.closest('.tab') && !e.target.closest('.btn-new-tab')) openNewTabFromUser(); });
-        dom.tabStrip.addEventListener('wheel', (e) => { e.preventDefault(); dom.tabStrip.scrollLeft += e.deltaY; }, { passive: false });
+        dom.tabStrip.addEventListener('wheel', (e) => {
+            if (document.body.classList.contains('vertical-tabs-mode')) return;
+            e.preventDefault();
+            dom.tabStrip.scrollLeft += e.deltaY;
+        }, { passive: false });
         initTabStripDragScroll();
-        dom.tabCounter.addEventListener('click', (e) => {
+    try {
+        if (localStorage.getItem('olewser_quickbar_hidden') === '1') {
+            document.body.classList.add('quickbar-hidden');
+        }
+    } catch {}
+    if (dom.btnToggleQuickbar) {
+        dom.btnToggleQuickbar.addEventListener('click', () => {
+            applyQuickbarHidden(!document.body.classList.contains('quickbar-hidden'));
+        });
+    }
+    if (dom.quickAccessHide) {
+        dom.quickAccessHide.addEventListener('click', () => applyQuickbarHidden(true));
+    }
+
+    if (dom.btnVerticalTabsToggle) dom.btnVerticalTabsToggle.addEventListener('click', toggleVerticalTabsCollapsed);
+    if (dom.btnVerticalTabsCollapse) dom.btnVerticalTabsCollapse.addEventListener('click', toggleVerticalTabsCollapsed);
+    if (dom.btnAiMode) {
+        dom.btnAiMode.addEventListener('click', () => {
+            const raw = (dom.urlInput?.value || '').trim();
+            const isUrl = /^(https?:\/\/|file:\/\/|about:|data:)/i.test(raw);
+            const target = aiModeUrl(isUrl ? '' : raw);
+            if (state.activeTabId) {
+                navigate(target);
+            } else {
+                createTab(target, { title: 'Olewser AI Mode' });
+            }
+        });
+    }
+    function closeVoiceLivePopover() {
+        if (dom.voiceLivePopover) {
+            dom.voiceLivePopover.style.display = 'none';
+            dom.voiceLivePopover.classList.remove('text-open');
+        }
+        if (dom.btnVoiceMode) dom.btnVoiceMode.classList.remove('active');
+        try { window.olewser?.ai?.disconnectGemini?.(); } catch {}
+    }
+
+    if (dom.btnVoiceMode) {
+        dom.btnVoiceMode.addEventListener('click', () => {
+            if (!dom.voiceLivePopover || !dom.voiceLiveFrame) {
+                const existing = state.tabs.find(tab => tab.url && tab.url.includes('voice-live.html'));
+                if (existing) switchTab(existing.id);
+                else createTab(voiceLiveUrl(), { title: 'Olewser Voice' });
+                return;
+            }
+            const isOpen = dom.voiceLivePopover.style.display !== 'none';
+            if (isOpen) {
+                closeVoiceLivePopover();
+            } else {
+                dom.voiceLivePopover.style.display = 'block';
+                dom.btnVoiceMode.classList.add('active');
+                if (!dom.voiceLiveFrame.src || !dom.voiceLiveFrame.src.includes('voice-live.html')) {
+                    dom.voiceLiveFrame.src = voiceLiveUrl();
+                } else {
+                    try { dom.voiceLiveFrame.contentWindow?.postMessage({ type: 'olewser-voice-open' }, '*'); } catch {}
+                }
+            }
+        });
+    }
+    window.addEventListener('message', (e) => {
+        if (!e || !e.data) return;
+        if (e.data.type === 'olewser-voice-close') {
+            closeVoiceLivePopover();
+        } else if (e.data.type === 'olewser-voice-text-toggle' && dom.voiceLivePopover) {
+            dom.voiceLivePopover.classList.toggle('text-open', !!e.data.open);
+        }
+    });
+    if (window.olewser?.voiceControl?.onAction) {
+        window.olewser.voiceControl.onAction(({ name, args }) => {
+            const a = args || {};
+            const normUrl = (u) => {
+                const s = String(u || '').trim();
+                if (!s) return '';
+                return /^https?:\/\//i.test(s) ? s : 'https://' + s;
+            };
+            switch (name) {
+                case 'open_url':
+                case 'open_website':
+                    if (a.url) createTab(normUrl(a.url));
+                    break;
+                case 'search_web':
+                case 'google_search':
+                    if (a.query) createTab('https://www.google.com/search?q=' + encodeURIComponent(a.query));
+                    break;
+                case 'search_youtube':
+                    if (a.query) createTab('https://www.youtube.com/results?search_query=' + encodeURIComponent(a.query));
+                    break;
+                case 'new_tab':
+                    openNewTabFromUser();
+                    break;
+                case 'close_tab':
+                    if (state.activeTabId) closeTab(state.activeTabId);
+                    break;
+                case 'go_back': {
+                    const wv = getActiveWebview();
+                    if (wv && wv.canGoBack && wv.canGoBack()) wv.goBack();
+                    break;
+                }
+                case 'go_forward': {
+                    const wv = getActiveWebview();
+                    if (wv && wv.canGoForward && wv.canGoForward()) wv.goForward();
+                    break;
+                }
+                case 'reload_page': {
+                    const wv = getActiveWebview();
+                    if (wv && wv.reload) wv.reload();
+                    break;
+                }
+                case 'open_settings':
+                    createTab(settingsUrl(), { title: t('menuSettings') });
+                    break;
+                case 'open_ai_mode':
+                    createTab(aiModeUrl(a.query || ''), { title: 'Olewser AI Mode' });
+                    break;
+                case 'toggle_theme':
+                    state.settings.theme = state.settings.theme === 'light' ? 'dark' : 'light';
+                    window.olewser.settings.save(state.settings);
+                    applySettings();
+                    break;
+                default:
+                    break;
+            }
+        });
+    }
+    if (dom.tabSwitcherSearch) {
+        dom.tabSwitcherSearch.addEventListener('input', () => renderTabSwitcherList());
+        dom.tabSwitcherSearch.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                hideTabSwitcherPanel();
+            }
+        });
+    }
+    dom.tabCounter.addEventListener('click', (e) => {
             e.stopPropagation();
             toggleTabSwitcherPanel();
         });
@@ -2768,8 +3113,8 @@
             const hidden = dom.shell.classList.toggle('fs-hidden');
             // Flip chevron: up = hide, down = show
             fsToggle.innerHTML = hidden
-                ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>'
-                : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
+                ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         });
         window.olewser.on.openUrl((url) => openNewTabFromUser(url));
         window.olewser.on.toast((data) => toast(data.message, data.type));
@@ -3034,7 +3379,7 @@
         aiState._audioEl = audioEl;
 
         // 4. Capture microphone and add to peer connection
-        const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const _micId1 = (() => { try { return localStorage.getItem('olewser_mic_device_id') || ''; } catch { return ''; } })(); let micStream; try { micStream = await navigator.mediaDevices.getUserMedia({ audio: _micId1 ? { deviceId: { exact: _micId1 } } : true }); } catch { micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
         aiState._micStream = micStream;
         pc.addTrack(micStream.getTracks()[0]);
 
@@ -3315,7 +3660,7 @@ Browser-action rules:
         dom.aiOrbStatus.textContent = "Listening... (Gemini)";
 
         // 2. Capture microphone
-        const micStream = await navigator.mediaDevices.getUserMedia({ audio: { sampleRate: 16000, channelCount: 1 } });
+        const _micId2 = (() => { try { return localStorage.getItem('olewser_mic_device_id') || ''; } catch { return ''; } })(); let micStream; try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { sampleRate: 16000, channelCount: 1, ...(_micId2 ? { deviceId: { exact: _micId2 } } : {}) } }); } catch { micStream = await navigator.mediaDevices.getUserMedia({ audio: { sampleRate: 16000, channelCount: 1 } }); }
         aiState._micStream = micStream;
 
         // 3. Set up AudioContext for sending mic audio as PCM base64

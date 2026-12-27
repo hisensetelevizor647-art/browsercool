@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sk">
 
 <head>
@@ -580,6 +580,7 @@
                     <div class="setting-desc" data-i18n="languageDesc">Язык интерфейса</div>
                 </div>
                 <select data-key="language">
+                    <option value="system" data-i18n-val="langSystem">Системна мова</option>
                     <option value="sk">Slovenčina</option>
                     <option value="uk">Українська</option>
                     <option value="en">English</option>
@@ -622,10 +623,26 @@
                 </div>
                 <div class="toggle" data-key="restoreSession"></div>
             </div>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Мікрофон / Microphone</div>
+                    <div class="setting-desc">Пристрій введення звуку для голосового режиму</div>
+                </div>
+                <select id="mic-device-select" style="max-width:220px">
+                    <option value="">Default microphone</option>
+                </select>
+            </div>
         </div>
         <!-- APPEARANCE -->
         <div class="section">
             <div class="section-title" data-i18n="sectionAppearance">Оформление</div>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label" data-i18n="verticalTabs">Вертикальные вкладки (боковая панель слева)</div>
+                    <div class="setting-desc" data-i18n="verticalTabsDesc">Боковая панель вкладок слева</div>
+                </div>
+                <div class="toggle" data-key="verticalTabs"></div>
+            </div>
             <div class="setting-row">
                 <div class="setting-info">
                     <div class="setting-label" data-i18n="theme">Тема</div>
@@ -734,26 +751,26 @@
             <div class="section-title" data-i18n="sectionData">Данные</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;padding:8px 0">
                 <button class="btn-secondary" id="btn-clear-history">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                         style="margin-right:6px;vertical-align:text-bottom">
-                        <path
-                            d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        <path d="M3 6h18M19 6v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path opacity="0.4" d="M10 11v5M14 11v5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <span data-i18n="clearHistory">Очистить историю</span>
                 </button>
                 <button class="btn-secondary" id="btn-clear-cache">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                         style="margin-right:6px;vertical-align:text-bottom">
-                        <path
-                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+                        <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path opacity="0.4" d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <span data-i18n="clearCache">Очистить кэш</span>
                 </button>
                 <button class="btn-danger" id="btn-clear-all">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                         style="margin-right:6px;vertical-align:text-bottom">
-                        <path
-                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4m0 4h.01" />
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path opacity="0.4" d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <span data-i18n="clearAll">Очистить всё</span>
                 </button>
@@ -834,8 +851,9 @@
                 setDefaultBrowser: 'Браузер по умолчанию', setDefaultBrowserDesc: 'Сделать Olewser браузером для ссылок и HTML файлов', openDefaultApps: 'Сделать по умолчанию',
                 restoreSession: 'Восстанавливать сессию', restoreSessionDesc: 'Открывать вкладки прошлой сессии',
                 sectionAppearance: 'Оформление', theme: 'Тема', themeDark: 'Тёмная', themeLight: 'Светлая',
-                accentColor: 'Акцентный цвет', bookmarksBar: 'Панель закладок',
+                accentColor: 'Акцентный цвет', bookmarksBar: 'Панель закладок', langSystem: 'Системный язык',
                 bookmarksBarDesc: 'Показывать под адресной строкой',
+                verticalTabs: 'Вертикальные вкладки (боковая панель слева)', verticalTabsDesc: 'Боковая панель вкладок слева',
                 density: 'Плотность интерфейса', densityComfortable: 'Удобная', densityCompact: 'Компактная',
                 sectionPrivacy: 'Приватность и безопасность',
                 smoothScrollDesc: 'Плавная прокрутка на сайтах',
@@ -898,8 +916,9 @@
                 setDefaultBrowser: 'Default browser', setDefaultBrowserDesc: 'Set Olewser as default for links and HTML files', openDefaultApps: 'Set as default',
                 restoreSession: 'Restore session', restoreSessionDesc: 'Open tabs from last session',
                 sectionAppearance: 'Appearance', theme: 'Theme', themeDark: 'Dark', themeLight: 'Light',
-                accentColor: 'Accent color', bookmarksBar: 'Bookmarks bar',
+                accentColor: 'Accent color', bookmarksBar: 'Bookmarks bar', langSystem: 'System language',
                 bookmarksBarDesc: 'Show below address bar',
+                verticalTabs: 'Vertical tabs (left sidebar)', verticalTabsDesc: 'Tab panel on the left side',
                 density: 'Interface density', densityComfortable: 'Comfortable', densityCompact: 'Compact',
                 sectionPrivacy: 'Privacy & Security',
                 smoothScrollDesc: 'Smooth scrolling on websites',
@@ -962,8 +981,9 @@
                 setDefaultBrowser: 'Браузер за замовчуванням', setDefaultBrowserDesc: 'Встановити Olewser типовим для посилань і HTML файлів', openDefaultApps: 'Зробити типовим',
                 restoreSession: 'Відновлювати сесію', restoreSessionDesc: 'Відкривати вкладки минулої сесії',
                 sectionAppearance: 'Оформлення', theme: 'Тема', themeDark: 'Темна', themeLight: 'Світла',
-                accentColor: 'Акцентний колір', bookmarksBar: 'Панель закладок',
+                accentColor: 'Акцентний колір', bookmarksBar: 'Панель закладок', langSystem: 'Системна мова',
                 bookmarksBarDesc: 'Показувати під адресним рядком',
+                verticalTabs: 'Вертикальні вкладки (бічна панель зліва)', verticalTabsDesc: 'Бічна панель вкладок зліва',
                 density: 'Щільність інтерфейсу', densityComfortable: 'Зручна', densityCompact: 'Компактна',
                 sectionPrivacy: 'Приватність та безпека',
                 smoothScrollDesc: 'Плавна прокрутка на сайтах',
@@ -1026,8 +1046,9 @@
                 setDefaultBrowser: 'Predvolený prehliadač', setDefaultBrowserDesc: 'Nastaviť Olewser ako predvolený pre odkazy a HTML súbory', openDefaultApps: 'Nastaviť ako predvolený',
                 restoreSession: 'Obnoviť reláciu', restoreSessionDesc: 'Otvoriť karty z minulej relácie',
                 sectionAppearance: 'Vzhľad', theme: 'Téma', themeDark: 'Tmavá', themeLight: 'Svetlá',
-                accentColor: 'Akcentná farba', bookmarksBar: 'Panel záložiek',
+                accentColor: 'Akcentná farba', bookmarksBar: 'Panel záložiek', langSystem: 'Systémový jazyk',
                 bookmarksBarDesc: 'Zobraziť pod adresným riadkom',
+                verticalTabs: 'Vertikálne karty (ľavý bočný panel)', verticalTabsDesc: 'Bočný panel kariet vľavo',
                 density: 'Hustota rozhrania', densityComfortable: 'Pohodlná', densityCompact: 'Kompaktná',
                 sectionPrivacy: 'Súkromie a bezpečnosť',
                 smoothScrollDesc: 'Plynulé posúvanie na stránkach',
@@ -1087,6 +1108,7 @@
 
         function normalizeLanguageCode(lang) {
             const raw = String(lang || '').trim().toLowerCase().replace('_', '-');
+            if (raw === 'system') return 'system';
             const base = raw.split('-')[0];
             if (base === 'ua') return 'uk';
             if (base === 'uk' || base === 'ru' || base === 'en' || base === 'sk') return base;
@@ -1095,6 +1117,61 @@
 
         function getCurrentLang() {
             return normalizeLanguageCode(settings.language);
+        }
+
+        async function loadMicDevices() {
+            const sel = document.getElementById('mic-device-select');
+            if (!sel || !navigator.mediaDevices?.enumerateDevices) return;
+            const saved = localStorage.getItem('olewser_mic_device_id') || '';
+            try {
+                let devices = await navigator.mediaDevices.enumerateDevices();
+                let inputs = devices.filter(d => d.kind === 'audioinput');
+                const needsUnlock = !inputs.length || inputs.every(d => !d.label) || (inputs.length === 1 && inputs[0].deviceId === 'default');
+                if (needsUnlock && navigator.mediaDevices.getUserMedia) {
+                    try {
+                        const tmp = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        try {
+                            devices = await navigator.mediaDevices.enumerateDevices();
+                            inputs = devices.filter(d => d.kind === 'audioinput');
+                        } finally {
+                            tmp.getTracks().forEach(t => t.stop());
+                        }
+                    } catch {}
+                }
+                const realInputs = inputs.filter(d => d.deviceId !== 'default' && d.deviceId !== 'communications');
+                let list = realInputs.length ? realInputs : inputs;
+                if (!list.length || list.every(d => !d.label)) {
+                    try {
+                        const sysMics = await window.olewser?.audio?.listSystemMics?.();
+                        if (Array.isArray(sysMics) && sysMics.length) {
+                            list = sysMics.map((name, i) => ({ deviceId: list[i]?.deviceId || `sys-mic-${i}`, label: name }));
+                        }
+                    } catch {}
+                }
+                sel.innerHTML = '<option value="">Системний за замовчуванням</option>';
+                list.forEach((d, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = d.deviceId;
+                    opt.textContent = d.label || `Microphone ${idx + 1}`;
+                    sel.appendChild(opt);
+                });
+                if (saved) sel.value = saved;
+            } catch {}
+            sel.onchange = () => {
+                try { localStorage.setItem('olewser_mic_device_id', sel.value || ''); } catch {}
+            };
+        }
+        loadMicDevices();
+        const _micSelEl = document.getElementById('mic-device-select');
+        if (_micSelEl) {
+            _micSelEl.addEventListener('focus', () => {
+                if (_micSelEl.options.length <= 1 || Array.from(_micSelEl.options).some(o => o.value && /^Microphone \d+$/.test(o.textContent))) {
+                    loadMicDevices();
+                }
+            });
+        }
+        if (navigator.mediaDevices?.addEventListener) {
+            navigator.mediaDevices.addEventListener('devicechange', loadMicDevices);
         }
 
         function t(key) { return (i18n[getCurrentLang()] || i18n.sk)[key] || key; }

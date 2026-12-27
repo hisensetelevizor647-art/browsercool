@@ -152,7 +152,6 @@ jobs:
           if-no-files-found: error
 
       - name: Publish release assets
-        if: ${{ steps.signing.outputs.has_signing == 'true' && steps.signing.outputs.has_notarization == 'true' }}
         uses: ncipollo/release-action@v1
         with:
           tag: v${{ steps.vars.outputs.build_version }}

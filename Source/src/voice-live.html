@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olewser Voice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c0d12;
+            --surface: rgba(255, 255, 255, 0.06);
+            --surface-hover: rgba(255, 255, 255, 0.12);
+            --border: rgba(255, 255, 255, 0.1);
+            --border-strong: rgba(255, 255, 255, 0.2);
+            --text: rgba(255, 255, 255, 0.94);
+            --text-muted: rgba(255, 255, 255, 0.56);
+            --accent: #60a5fa;
+            --accent-2: #a78bfa;
+            --danger: #ef4444;
+            --ok: #34d399;
+        }
+
+        [data-theme="light"] {
+            --bg: #f6f6f5;
+            --surface: rgba(0, 0, 0, 0.05);
+            --surface-hover: rgba(0, 0, 0, 0.1);
+            --border: rgba(0, 0, 0, 0.1);
+            --border-strong: rgba(0, 0, 0, 0.2);
+            --text: #111827;
+            --text-muted: rgba(17, 24, 39, 0.58);
+            --accent: #2563eb;
+            --accent-2: #7c3aed;
+            --danger: #dc2626;
+            --ok: #059669;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px 12px;
+        }
+
+        [data-theme="light"] .brand-logo { filter: invert(1); }
+
+        /* Compact 40px top bar */
+        .top-bar {
+            width: 100%;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+        .brand-logo { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+        .brand-title { font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+        .status-dot-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10.5px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .status-dot-wrap.listening .status-dot { background: var(--ok); box-shadow: 0 0 7px var(--ok); }
+        .status-dot-wrap.speaking .status-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+        .status-dot-wrap.connecting .status-dot { background: #f59e0b; box-shadow: 0 0 7px #f59e0b; }
+        .status-dot-wrap.error .status-dot { background: var(--danger); box-shadow: 0 0 7px var(--danger); }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .voice-select {
+            height: 24px;
+            max-width: 78px;
+            padding: 0 5px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 10.5px;
+            font-family: inherit;
+            outline: none;
+            cursor: pointer;
+        }
+        .mic-select-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        #mic-select {
+            max-width: 240px;
+            height: 24px;
+            padding: 0 8px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-size: 10.5px;
+            font-family: inherit;
+            outline: none;
+            cursor: pointer;
+        }
+        #mic-select option { background: #141418; color: #fff; }
+        [data-theme="light"] #mic-select option { background: #fff; color: #111; }
+        .voice-select option { background: #141418; color: #fff; }
+        [data-theme="light"] .voice-select option { background: #fff; color: #111; }
+
+        .close-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .close-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+        /* Center stage: 156x156 dot sphere */
+        .stage {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+            gap: 4px;
+        }
+
+        #sphere-canvas {
+            width: 156px;
+            height: 156px;
+            display: block;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Always-visible live subtitles */
+        #captions-area {
+            width: 100%;
+            min-height: 44px;
+            max-height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            text-align: center;
+            overflow: hidden;
+        }
+        .transcript-line {
+            font-size: 12px;
+            line-height: 1.35;
+            color: var(--text);
+            max-width: 100%;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .transcript-line.user {
+            font-size: 11px;
+            color: var(--text-muted);
+            -webkit-line-clamp: 1;
+        }
+        .action-badge {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: rgba(52, 211, 153, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: var(--ok);
+            font-size: 10.5px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .action-badge.show { display: inline-flex; }
+
+        /* Bottom compact controls */
+        .bottom-area {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .controls-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .ctrl-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .ctrl-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+        .ctrl-btn.muted {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+            color: var(--danger);
+        }
+        .ctrl-btn.active {
+            background: rgba(96, 165, 250, 0.2);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .ctrl-btn.connect-btn {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border: none;
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(96, 165, 250, 0.28);
+        }
+        .ctrl-btn.connect-btn.connected {
+            background: var(--danger);
+            box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28);
+        }
+
+        /* Hidden-by-default text input bar */
+        #text-bar-wrap {
+            display: none;
+            width: 100%;
+        }
+        #text-bar-wrap.open {
+            display: block;
+        }
+        .text-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 6px 5px 12px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+        .text-bar:focus-within {
+            border-color: var(--accent);
+        }
+        #voice-text-input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 12.5px;
+            font-family: inherit;
+            outline: none;
+        }
+        #voice-text-input::placeholder { color: var(--text-muted); }
+        #voice-text-send {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top-bar">
+        <div class="brand">
+            <img src="../Olewser LOGO/7.png" alt="Olewser" class="brand-logo">
+            <span class="brand-title">Olewser Voice</span>
+        </div>
+
+        <div class="status-dot-wrap" id="status-pill">
+            <span class="status-dot"></span>
+            <span id="status-text">Готовий</span>
+        </div>
+
+        <div class="top-right">
+            <select id="voice-select" class="voice-select" title="Голос">
+                <option value="Charon">Charon</option>
+                <option value="Puck">Puck</option>
+                <option value="Kore">Kore</option>
+                <option value="Fenrir">Fenrir</option>
+                <option value="Aoede">Aoede</option>
+            </select>
+            <button type="button" class="close-btn" id="btn-close-widget" title="Закрити">×</button>
+        </div>
+    </header>
+
+    <main class="stage">
+        <canvas id="sphere-canvas"></canvas>
+        <div id="captions-area">
+            <div class="transcript-line user" id="user-transcript"></div>
+            <div class="transcript-line" id="ai-transcript"></div>
+            <div class="action-badge" id="action-badge"></div>
+        </div>
+    </main>
+
+    <div class="bottom-area">
+        <div class="controls-row">
+            <button type="button" class="ctrl-btn" id="btn-mute" title="Мікрофон">
+                <svg id="icon-mic-on" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 15.5c2.21 0 4-1.79 4-4V6c0-2.21-1.79-4-4-4S8 3.79 8 6v5.5c0 2.21 1.79 4 4 4z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path opacity="0.45" d="M4.35 9.65v1.7c0 4.22 3.43 7.65 7.65 7.65s7.65-3.43 7.65-7.65v-1.7M12 19v3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg id="icon-mic-off" width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:none;">
+                    <path d="M16 9.5V6c0-2.21-1.79-4-4-4S8 3.79 8 6v5.5M12 19v3" opacity="0.45" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                </svg>
+            </button>
+
+            <button type="button" class="ctrl-btn connect-btn" id="btn-connect" title="Підключити / Відключити">
+                <svg id="icon-phone-on" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path opacity="0.55" d="M8 7v10M16 7v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M4 10v4M20 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <svg id="icon-phone-off" width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:none;">
+                    <rect x="6" y="6" width="12" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </button>
+
+            <button type="button" class="ctrl-btn" id="btn-toggle-text" title="Текстова команда">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.75"/>
+                    <path opacity="0.5" d="M6 10h2M11 10h2M16 10h2M7 14h10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="mic-select-row">
+            <select id="mic-select" title="Вибір мікрофону">
+                <option value="">Мікрофон (за замовчуванням)</option>
+            </select>
+        </div>
+
+        <div id="text-bar-wrap">
+            <form class="text-bar" id="voice-text-form">
+                <input type="text" id="voice-text-input" placeholder="Команда: відкрий youtube..." autocomplete="off">
+                <button type="submit" id="voice-text-send" title="Надіслати">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                        <path d="m7.4 6.32 8.49-2.83c3.81-1.27 5.88.81 4.62 4.62l-2.83 8.49c-1.9 5.71-5.02 5.71-6.92 0l-.84-2.52-2.52-.84c-5.71-1.9-5.71-5.01 0-6.92z" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const api = window.olewser || (window.parent && window.parent.olewser);
+            const params = new URLSearchParams(window.location.search);
+
+            function applyTheme(theme) {
+                if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+                else document.documentElement.removeAttribute('data-theme');
+            }
+            if (params.get('theme')) applyTheme(params.get('theme'));
+            else if (api?.settings?.load) {
+                api.settings.load().then(s => { if (s && s.theme) applyTheme(s.theme); }).catch(() => {});
+            }
+
+            const statusPill = document.getElementById('status-pill');
+            const statusText = document.getElementById('status-text');
+            const userTranscript = document.getElementById('user-transcript');
+            const aiTranscript = document.getElementById('ai-transcript');
+            const actionBadge = document.getElementById('action-badge');
+            const voiceSelect = document.getElementById('voice-select');
+            const micSelect = document.getElementById('mic-select');
+            const MIC_KEY = 'olewser_mic_device_id';
+            let selectedMicId = localStorage.getItem(MIC_KEY) || '';
+
+            async function populateMics() {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+                try {
+                    let devices = await navigator.mediaDevices.enumerateDevices();
+                    let inputs = devices.filter(d => d.kind === 'audioinput');
+                    const needsUnlock = inputs.length === 0 || inputs.every(d => !d.label) || (inputs.length === 1 && inputs[0].deviceId === 'default');
+                    if (needsUnlock && navigator.mediaDevices.getUserMedia) {
+                        let tmp = null;
+                        try {
+                            tmp = await navigator.mediaDevices.getUserMedia({ audio: true });
+                            devices = await navigator.mediaDevices.enumerateDevices();
+                            inputs = devices.filter(d => d.kind === 'audioinput');
+                        } catch {} finally {
+                            if (tmp) tmp.getTracks().forEach(t => t.stop());
+                        }
+                    }
+                    const real = inputs.filter(d => d.deviceId !== 'default' && d.deviceId !== 'communications');
+                    let list = real.length > 0 ? real : inputs;
+                    const stillUnlabeled = list.length === 0 || list.every(d => !d.label);
+                    if (stillUnlabeled && api?.audio?.listSystemMics) {
+                        try {
+                            const sysNames = await api.audio.listSystemMics();
+                            if (Array.isArray(sysNames) && sysNames.length > 0) {
+                                list = sysNames.map((name, i) => ({ deviceId: (list[i] && list[i].deviceId) || ('sys:' + i), label: name }));
+                            }
+                        } catch {}
+                    }
+                    const prev = localStorage.getItem(MIC_KEY) || '';
+                    micSelect.innerHTML = '<option value="">Системний за замовчуванням</option>';
+                    list.forEach((d, idx) => {
+                        const opt = document.createElement('option');
+                        opt.value = d.deviceId;
+                        opt.textContent = d.label || `Мікрофон ${idx + 1}`;
+                        micSelect.appendChild(opt);
+                    });
+                    if (prev && Array.from(micSelect.options).some(o => o.value === prev)) {
+                        micSelect.value = prev;
+                        selectedMicId = prev;
+                    }
+                } catch {}
+            }
+            const refreshMicList = populateMics;
+            if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+                navigator.mediaDevices.addEventListener('devicechange', populateMics);
+            }
+            micSelect.addEventListener('focus', () => {
+                if (micSelect.options.length <= 1 || Array.from(micSelect.options).slice(1).every(o => /^Мікрофон \d+$/.test(o.textContent))) {
+                    populateMics();
+                }
+            });
+            populateMics();
+
+            micSelect.addEventListener('change', async () => {
+                selectedMicId = micSelect.value || '';
+                localStorage.setItem(MIC_KEY, selectedMicId);
+                if (isConnected) {
+                    if (mediaStream) { mediaStream.getTracks().forEach(tr => tr.stop()); mediaStream = null; }
+                    if (captureCtx) { captureCtx.close().catch(() => {}); captureCtx = null; }
+                    await startCaptureOnly();
+                }
+            });
+            const btnMute = document.getElementById('btn-mute');
+            const btnConnect = document.getElementById('btn-connect');
+            const btnToggleText = document.getElementById('btn-toggle-text');
+            const textBarWrap = document.getElementById('text-bar-wrap');
+            const iconMicOn = document.getElementById('icon-mic-on');
+            const iconMicOff = document.getElementById('icon-mic-off');
+            const iconPhoneOn = document.getElementById('icon-phone-on');
+            const iconPhoneOff = document.getElementById('icon-phone-off');
+
+            let isConnected = false;
+            let isMuted = false;
+            let micLevel = 0;
+            let aiLevel = 0;
+            let smoothLevel = 0;
+            let actionTimer = null;
+
+            function setStatus(state, label) {
+                statusPill.className = 'status-dot-wrap ' + (state || '');
+                statusText.textContent = label;
+            }
+
+            function showActionBadge(text) {
+                actionBadge.textContent = text;
+                actionBadge.classList.add('show');
+                clearTimeout(actionTimer);
+                actionTimer = setTimeout(() => actionBadge.classList.remove('show'), 3800);
+            }
+
+            // --- 156x156 3D Fibonacci Particle Dot Sphere ---
+            const canvas = document.getElementById('sphere-canvas');
+            const ctx = canvas.getContext('2d');
+            const DOT_COUNT = 680;
+            const dots = [];
+            const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+            for (let i = 0; i < DOT_COUNT; i++) {
+                const y = 1 - (i / (DOT_COUNT - 1)) * 2;
+                const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+                const theta = goldenAngle * i;
+                dots.push({
+                    x: Math.cos(theta) * radiusAtY,
+                    y,
+                    z: Math.sin(theta) * radiusAtY,
+                    phase: Math.random() * Math.PI * 2,
+                    hueOffset: i / DOT_COUNT
+                });
+            }
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = 156 * dpr;
+            canvas.height = 156 * dpr;
+
+            let angleY = 0;
+            let angleX = 0.2;
+            let t = 0;
+
+            function renderSphere() {
+                const w = canvas.width;
+                const h = canvas.height;
+                ctx.clearRect(0, 0, w, h);
+
+                const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+                const targetLevel = Math.max(micLevel * 1.6, aiLevel * 2.1);
+                smoothLevel += (targetLevel - smoothLevel) * 0.14;
+                micLevel *= 0.9;
+                aiLevel *= 0.9;
+
+                t += 0.02 + smoothLevel * 0.035;
+                angleY += 0.006 + smoothLevel * 0.012;
+                angleX = 0.22 + Math.sin(t * 0.45) * 0.12;
+
+                const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+                const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
+
+                const baseR = Math.min(w, h) * 0.36;
+                const cx = w / 2;
+                const cy = h / 2;
+                const fov = baseR * 3.0;
+
+                const projected = [];
+                for (let i = 0; i < dots.length; i++) {
+                    const p = dots[i];
+                    const ripple = Math.sin(p.y * 5.0 + t * 2.2 + p.phase * 0.2) * (0.028 + smoothLevel * 0.13)
+                                 + Math.cos(p.x * 4.0 - t * 1.6) * (0.02 + smoothLevel * 0.09);
+                    const r = baseR * (1 + smoothLevel * 0.22 + ripple);
+
+                    const x1 = p.x * cosY - p.z * sinY;
+                    const z1 = p.z * cosY + p.x * sinY;
+                    const y2 = p.y * cosX - z1 * sinX;
+                    const z2 = z1 * cosX + p.y * sinX;
+
+                    const px = x1 * r;
+                    const py = y2 * r;
+                    const pz = z2 * r;
+                    const scale = fov / (fov + pz);
+                    const depth = (z2 + 1) * 0.5;
+                    projected.push({ sx: cx + px * scale, sy: cy + py * scale, depth, hueOffset: p.hueOffset });
+                }
+
+                projected.sort((a, b) => b.depth - a.depth);
+                for (let i = 0; i < projected.length; i++) {
+                    const q = projected[i];
+                    const alpha = Math.max(0.15, (1 - q.depth * 0.78) * (0.85 + smoothLevel * 0.25));
+                    const dotSize = Math.max(1.0, (2.1 - q.depth * 1.1 + smoothLevel * 1.0) * dpr * 0.75);
+                    let color;
+                    if (isLight) {
+                        const hue = 215 + q.hueOffset * 65 + Math.sin(t + q.hueOffset * 6) * 14;
+                        color = `hsla(${hue}, 82%, ${38 + (1 - q.depth) * 14}%, ${alpha})`;
+                    } else {
+                        const hue = 195 + q.hueOffset * 82 + Math.sin(t + q.hueOffset * 6) * 18;
+                        color = `hsla(${hue}, 92%, ${66 + (1 - q.depth) * 26}%, ${alpha})`;
+                    }
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    ctx.arc(q.sx, q.sy, dotSize, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(renderSphere);
+            }
+            requestAnimationFrame(renderSphere);
+
+            // --- Audio Worklets ---
+            const CAPTURE_WORKLET_CODE = `
+                class AudioCaptureProcessor extends AudioWorkletProcessor {
+                    constructor() { super(); this.buffer = []; this.chunkSize = 512; }
+                    process(inputs) {
+                        const input = inputs[0] && inputs[0][0];
+                        if (!input) return true;
+                        let sum = 0;
+                        for (let i = 0; i < input.length; i++) {
+                            const s = Math.max(-1, Math.min(1, input[i]));
+                            sum += s * s;
+                            this.buffer.push(s < 0 ? s * 0x8000 : s * 0x7FFF);
+                        }
+                        const rms = Math.sqrt(sum / Math.max(1, input.length));
+                        while (this.buffer.length >= this.chunkSize) {
+                            const chunk = new Int16Array(this.buffer.splice(0, this.chunkSize));
+                            this.port.postMessage({ pcm: chunk.buffer, rms }, [chunk.buffer]);
+                        }
+                        return true;
+                    }
+                }
+                registerProcessor('audio-capture-processor', AudioCaptureProcessor);
+            `;
+
+            const PLAYBACK_WORKLET_CODE = `
+                class PCMProcessor extends AudioWorkletProcessor {
+                    constructor() {
+                        super();
+                        this.queue = [];
+                        this.offset = 0;
+                        this.port.onmessage = (e) => {
+                            if (e.data === 'interrupt') { this.queue = []; this.offset = 0; return; }
+                            if (e.data instanceof ArrayBuffer) this.queue.push(new Float32Array(e.data));
+                        };
+                    }
+                    process(inputs, outputs) {
+                        const out = outputs[0] && outputs[0][0];
+                        if (!out) return true;
+                        let sum = 0;
+                        for (let i = 0; i < out.length; i++) {
+                            if (this.queue.length === 0) { out[i] = 0; continue; }
+                            const head = this.queue[0];
+                            const val = head[this.offset++] || 0;
+                            out[i] = val;
+                            sum += val * val;
+                            if (this.offset >= head.length) { this.queue.shift(); this.offset = 0; }
+                        }
+                        this.port.postMessage({ rms: Math.sqrt(sum / Math.max(1, out.length)) });
+                        return true;
+                    }
+                }
+                registerProcessor('pcm-processor', PCMProcessor);
+            `;
+
+            let captureCtx = null;
+            let playbackCtx = null;
+            let playbackNode = null;
+            let mediaStream = null;
+
+            function arrayBufferToBase64(buf) {
+                const bytes = new Uint8Array(buf);
+                let bin = '';
+                for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+                return btoa(bin);
+            }
+            function base64ToInt16(b64) {
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                return new Int16Array(bytes.buffer);
+            }
+
+            async function startCaptureOnly() {
+                const audioConstraints = {
+                    echoCancellation: true,
+                    noiseSuppression: true,
+                    autoGainControl: true
+                };
+                if (selectedMicId) audioConstraints.deviceId = { exact: selectedMicId };
+                try {
+                    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints });
+                } catch {
+                    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+                }
+                refreshMicList();
+                captureCtx = new AudioContext({ sampleRate: 16000 });
+                const capUrl = URL.createObjectURL(new Blob([CAPTURE_WORKLET_CODE], { type: 'application/javascript' }));
+                await captureCtx.audioWorklet.addModule(capUrl);
+                const src = captureCtx.createMediaStreamSource(mediaStream);
+                const capNode = new AudioWorkletNode(captureCtx, 'audio-capture-processor');
+                capNode.port.onmessage = (e) => {
+                    if (!isConnected || isMuted) return;
+                    if (e.data && typeof e.data.rms === 'number') micLevel = Math.max(micLevel, e.data.rms);
+                    if (e.data && e.data.pcm && api?.ai?.sendGeminiAudio) {
+                        api.ai.sendGeminiAudio(arrayBufferToBase64(e.data.pcm));
+                    }
+                };
+                src.connect(capNode);
+                capNode.connect(captureCtx.destination);
+            }
+
+            async function startAudioPipelines() {
+                if (!playbackCtx) {
+                    playbackCtx = new AudioContext({ sampleRate: 24000 });
+                    const url = URL.createObjectURL(new Blob([PLAYBACK_WORKLET_CODE], { type: 'application/javascript' }));
+                    await playbackCtx.audioWorklet.addModule(url);
+                    playbackNode = new AudioWorkletNode(playbackCtx, 'pcm-processor');
+                    playbackNode.port.onmessage = (e) => {
+                        if (e.data && typeof e.data.rms === 'number') {
+                            aiLevel = Math.max(aiLevel, e.data.rms);
+                            if (e.data.rms > 0.015 && isConnected) setStatus('speaking', 'Говорю');
+                        }
+                    };
+                    playbackNode.connect(playbackCtx.destination);
+                }
+                if (playbackCtx.state === 'suspended') await playbackCtx.resume();
+
+                try {
+                    await startCaptureOnly();
+                } catch (err) {
+                    console.warn('Mic unavailable:', err);
+                }
+            }
+
+            function stopAudioPipelines() {
+                if (mediaStream) { mediaStream.getTracks().forEach(tr => tr.stop()); mediaStream = null; }
+                if (captureCtx) { captureCtx.close().catch(() => {}); captureCtx = null; }
+                if (playbackNode) playbackNode.port.postMessage('interrupt');
+            }
+
+            function playPcmChunk(b64) {
+                if (!playbackNode) return;
+                const int16 = base64ToInt16(b64);
+                const float32 = new Float32Array(int16.length);
+                for (let i = 0; i < int16.length; i++) float32[i] = int16[i] / 32768;
+                playbackNode.port.postMessage(float32.buffer, [float32.buffer]);
+            }
+
+            // Gemini Live event listener
+            if (api?.ai?.onGeminiEvent) {
+                api.ai.onGeminiEvent(async (msg) => {
+                    if (!msg) return;
+                    if (msg.type === 'error' || msg.error) { setStatus('error', 'Помилка'); return; }
+                    if (msg.type === 'closed') {
+                        isConnected = false; updateButtons(); setStatus('', 'Готовий'); return;
+                    }
+                    if (msg.serverContent) {
+                        const sc = msg.serverContent;
+                        if (sc.interrupted && playbackNode) {
+                            playbackNode.port.postMessage('interrupt');
+                            aiLevel = 0;
+                            setStatus('listening', 'Слухаю');
+                        }
+                        if (sc.inputTranscription && sc.inputTranscription.text) userTranscript.textContent = sc.inputTranscription.text;
+                        if (sc.outputTranscription && sc.outputTranscription.text) aiTranscript.textContent += sc.outputTranscription.text;
+                        if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
+                            for (const part of sc.modelTurn.parts) {
+                                if (part.inlineData && part.inlineData.data) playPcmChunk(part.inlineData.data);
+                            }
+                        }
+                        if (sc.turnComplete) setStatus('listening', 'Слухаю');
+                    }
+                    if (msg.toolCall && Array.isArray(msg.toolCall.functionCalls)) {
+                        const functionResponses = [];
+                        for (const fc of msg.toolCall.functionCalls) {
+                            let result = { ok: true };
+                            try {
+                                if (api?.voiceControl?.execute) result = await api.voiceControl.execute(fc.name, fc.args || {});
+                                const lbl = (fc.args && (fc.args.url || fc.args.query)) ? `${fc.name}: ${fc.args.url || fc.args.query}` : fc.name;
+                                showActionBadge('✓ ' + lbl);
+                            } catch (e) {
+                                result = { ok: false, error: String(e) };
+                            }
+                            functionResponses.push({ id: fc.id, name: fc.name, response: result });
+                        }
+                        if (api?.ai?.sendGeminiToolResponse) await api.ai.sendGeminiToolResponse({ functionResponses });
+                    }
+                });
+            }
+
+            function updateButtons() {
+                btnConnect.classList.toggle('connected', isConnected);
+                iconPhoneOn.style.display = isConnected ? 'none' : '';
+                iconPhoneOff.style.display = isConnected ? '' : 'none';
+                btnMute.classList.toggle('muted', isMuted);
+                iconMicOn.style.display = isMuted ? 'none' : '';
+                iconMicOff.style.display = isMuted ? '' : 'none';
+            }
+
+            async function connectSession() {
+                if (isConnected) return;
+                setStatus('connecting', 'З’єднання...');
+                aiTranscript.textContent = '';
+                try {
+                    await startAudioPipelines();
+                    if (!api?.ai?.connectGemini) { setStatus('error', 'Немає bridge'); return; }
+                    const res = await api.ai.connectGemini({ voiceName: voiceSelect.value || 'Charon' });
+                    if (res && res.error) { setStatus('error', 'Помилка'); return; }
+                    isConnected = true;
+                    updateButtons();
+                    setStatus('listening', 'Слухаю');
+                } catch (err) {
+                    setStatus('error', 'Помилка');
+                    console.error(err);
+                }
+            }
+
+            function disconnectSession() {
+                isConnected = false;
+                stopAudioPipelines();
+                if (api?.ai?.disconnectGemini) {
+                    try { api.ai.disconnectGemini(); } catch {}
+                }
+                updateButtons();
+                setStatus('', 'Готовий');
+            }
+
+            btnConnect.addEventListener('click', () => { isConnected ? disconnectSession() : connectSession(); });
+            canvas.addEventListener('click', () => { if (!isConnected) connectSession(); });
+            btnMute.addEventListener('click', () => { isMuted = !isMuted; updateButtons(); });
+
+            document.getElementById('btn-close-widget').addEventListener('click', () => {
+                disconnectSession();
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: 'olewser-voice-close' }, '*');
+                }
+            });
+
+            btnToggleText.addEventListener('click', () => {
+                const open = textBarWrap.classList.toggle('open');
+                btnToggleText.classList.toggle('active', open);
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: 'olewser-voice-text-toggle', open }, '*');
+                }
+                if (open) {
+                    setTimeout(() => document.getElementById('voice-text-input').focus(), 40);
+                }
+            });
+
+            document.getElementById('voice-text-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const inp = document.getElementById('voice-text-input');
+                const txt = inp.value.trim();
+                if (!txt) return;
+                inp.value = '';
+                userTranscript.textContent = txt;
+                aiTranscript.textContent = '';
+                if (!isConnected) await connectSession();
+                if (api?.ai?.sendGeminiText) await api.ai.sendGeminiText(txt);
+            });
+
+            updateButtons();
+        })();
+    </script>
+</body>
+
+</html>

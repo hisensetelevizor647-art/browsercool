@@ -92,7 +92,7 @@
         .search-bar {
             width: 100%;
             height: 56px;
-            padding: 0 56px 0 24px;
+            padding: 0 156px 0 24px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 28px;
@@ -175,6 +175,39 @@
             transform: translateY(-50%);
             color: rgba(255, 255, 255, 0.3);
             pointer-events: none;
+        }
+
+        .newtab-ai-mode-btn {
+            position: absolute;
+            right: 52px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 99px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 12.5px;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .newtab-ai-mode-btn:hover {
+            background: rgba(122, 162, 255, 0.18);
+            border-color: rgba(122, 162, 255, 0.45);
+            box-shadow: 0 0 14px rgba(122, 162, 255, 0.22);
+        }
+
+        .newtab-ai-mode-btn img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
         }
 
         .quick-links-toolbar {
@@ -425,6 +458,23 @@
             color: rgba(0, 0, 0, 0.3);
         }
 
+        [data-theme="light"] .newtab-ai-mode-btn {
+            border-color: rgba(0, 0, 0, 0.12);
+            background: rgba(0, 0, 0, 0.04);
+            color: rgba(0, 0, 0, 0.82);
+        }
+
+        [data-theme="light"] .newtab-ai-mode-btn:hover {
+            background: rgba(59, 110, 246, 0.12);
+            border-color: rgba(59, 110, 246, 0.4);
+            box-shadow: 0 0 12px rgba(59, 110, 246, 0.16);
+        }
+
+        [data-theme="light"] .newtab-ai-mode-icon,
+        [data-theme="light"] #btn-newtab-ai-mode img {
+            filter: invert(1);
+        }
+
         [data-theme="light"] .quick-add-btn {
             border-color: rgba(0, 0, 0, 0.2);
             background: rgba(0, 0, 0, 0.05);
@@ -504,10 +554,13 @@
         <div class="search-wrap">
             <input type="text" class="search-bar" id="search-input" placeholder="Search the web or enter address"
                 spellcheck="false" autocomplete="off" autofocus>
-            <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            <button type="button" class="newtab-ai-mode-btn" id="btn-newtab-ai-mode" title="Olewser AI Mode">
+                <img src="../Olewser LOGO/7.png" alt="AI">
+                <span>AI Mode</span>
+            </button>
+            <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                <path opacity="0.4" d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
 
@@ -607,7 +660,7 @@
                 icon.alt = '';
                 icon.src = `https://www.google.com/s2/favicons?domain=${new URL(link.url).hostname}&sz=128`;
                 icon.onerror = function () {
-                    this.src = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22><circle cx=%2212%22 cy=%2212%22 r=%2210%22/></svg>";
+                    this.src = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22><circle cx=%2212%22 cy=%2212%22 r=%2210%22 stroke=%22white%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/><path opacity=%220.4%22 d=%22M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z%22 stroke=%22white%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>";
                 };
                 iconBox.appendChild(icon);
 
@@ -721,9 +774,55 @@
         });
 
         const params = new URLSearchParams(window.location.search);
-        if (params.get('theme') === 'light') {
+        const currentTheme = params.get('theme') === 'light' ? 'light' : 'dark';
+        if (currentTheme === 'light') {
             document.documentElement.setAttribute('data-theme', 'light');
         }
+
+        const aiModeBtn = document.getElementById('btn-newtab-ai-mode');
+        if (aiModeBtn) {
+            aiModeBtn.addEventListener('click', () => {
+                const q = (document.getElementById('search-input').value || '').trim();
+                window.location.href = `aimode.html?theme=${currentTheme}${q ? '&q=' + encodeURIComponent(q) : ''}`;
+            });
+        }
+
+        (async () => {
+            const NT_I18N = {
+                uk: { searchPh: 'Шукайте в інтернеті або введіть адресу', addSite: 'Додати сайт', dlgTitle: 'Додати сайт у швидкий доступ', titlePh: 'Назва (необов’язково)', cancel: 'Скасувати', save: 'Зберегти' },
+                ru: { searchPh: 'Поиск в интернете или ввод адреса', addSite: 'Добавить сайт', dlgTitle: 'Добавить сайт в быстрый доступ', titlePh: 'Название (необязательно)', cancel: 'Отмена', save: 'Сохранить' },
+                en: { searchPh: 'Search the web or enter address', addSite: 'Add site', dlgTitle: 'Add site to quick access', titlePh: 'Title (optional)', cancel: 'Cancel', save: 'Save' },
+                sk: { searchPh: 'Hľadajte na webe alebo zadajte adresu', addSite: 'Pridať stránku', dlgTitle: 'Pridať stránku do rýchleho prístupu', titlePh: 'Názov (voliteľné)', cancel: 'Zrušiť', save: 'Uložiť' }
+            };
+            let lang = params.get('lang') || localStorage.getItem('language') || 'system';
+            try {
+                const s = await window.olewser?.settings?.load?.();
+                if (s && s.language) lang = s.language;
+            } catch {}
+            if (lang === 'system') {
+                try {
+                    const sys = await window.olewser?.i18n?.getSystemLocale?.();
+                    lang = sys || (navigator.language || 'en').slice(0, 2).toLowerCase();
+                } catch {
+                    lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+                }
+            }
+            if (lang === 'ua') lang = 'uk';
+            const d = NT_I18N[lang] || NT_I18N.en;
+            document.documentElement.lang = NT_I18N[lang] ? lang : 'en';
+            const si = document.getElementById('search-input');
+            if (si) si.placeholder = d.searchPh;
+            const ab = document.getElementById('quick-add-btn');
+            if (ab) ab.title = d.addSite;
+            const dt = document.querySelector('.quick-add-title');
+            if (dt) dt.textContent = d.dlgTitle;
+            const qt = document.getElementById('quick-add-title-input');
+            if (qt) qt.placeholder = d.titlePh;
+            const cb = document.getElementById('quick-cancel-btn');
+            if (cb) cb.textContent = d.cancel;
+            const sb = document.querySelector('.quick-add-action.primary');
+            if (sb) sb.textContent = d.save;
+        })();
     </script>
 </body>
 

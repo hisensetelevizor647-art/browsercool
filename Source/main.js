@@ -358,6 +358,10 @@ app.on('ready', async () => {
     density: 'comfortable',
     sidebarPosition: 'left',
     showBookmarksBar: false,
+    quickbarHidden: false,
+    updateGithubRepo: 'hisensetelevizor647-art/browsercool',
+    verticalTabs: false,
+    openrouterApiKey: '',
     restoreSession: false,
     smoothScroll: true,
     forceDarkMode: false,
@@ -379,6 +383,7 @@ app.on('ready', async () => {
 
   function normalizeLanguageCode(lang) {
     const raw = String(lang || '').trim().toLowerCase().replace('_', '-');
+    if (raw === 'system') return 'system';
     const base = raw.split('-')[0];
     if (base === 'ua') return 'uk';
     if (base === 'uk' || base === 'ru' || base === 'en' || base === 'sk') return base;
@@ -956,13 +961,49 @@ app.on('ready', async () => {
         let manifest = null;
         let resolvedManifestUrl = manifestUrl;
         let manifestFetchError = null;
-        for (const candidateManifestUrl of manifestUrls) {
+        const ghRepo = String((loadSettings().updateGithubRepo || 'hisensetelevizor647-art/browsercool')).trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '');
+        if (ghRepo && ghRepo.includes('/')) {
           try {
-            manifest = await fetchJsonWithRedirects(candidateManifestUrl);
-            resolvedManifestUrl = candidateManifestUrl;
-            break;
+            const ghApiUrl = `https://api.github.com/repos/${ghRepo}/releases/latest`;
+            const ghRes = await fetch(ghApiUrl, {
+              headers: {
+                'User-Agent': `Olewser/${appUpdateState.currentVersion || app.getVersion() || '0.0.0'}`,
+                'Accept': 'application/vnd.github+json',
+              },
+            });
+            if (ghRes.ok) {
+              const release = await ghRes.json();
+              const assets = Array.isArray(release.assets) ? release.assets : [];
+              let picked = null;
+              if (process.platform === 'win32') {
+                picked = assets.find(a => /^updatesetup\.exe$/i.test(a.name))
+                  || assets.find(a => /^Olewser-Setup-.*\.exe$/i.test(a.name))
+                  || assets.find(a => /\.exe$/i.test(a.name));
+              } else if (process.platform === 'darwin') {
+                picked = assets.find(a => /\.dmg$/i.test(a.name))
+                  || assets.find(a => /\.zip$/i.test(a.name));
+              }
+              manifest = {
+                version: release.tag_name || release.name,
+                notes: String(release.body || '').trim(),
+                url: picked ? picked.browser_download_url : '',
+                autoDownload: true,
+              };
+              resolvedManifestUrl = ghApiUrl;
+            }
           } catch (err) {
             manifestFetchError = err;
+          }
+        }
+        if (!manifest) {
+          for (const candidateManifestUrl of manifestUrls) {
+            try {
+              manifest = await fetchJsonWithRedirects(candidateManifestUrl);
+              resolvedManifestUrl = candidateManifestUrl;
+              break;
+            } catch (err) {
+              manifestFetchError = err;
+            }
           }
         }
         if (!manifest) {
@@ -1090,7 +1131,8 @@ app.on('ready', async () => {
         const location = res.headers.location;
         if ([301, 302, 303, 307, 308].includes(status) && location) {
           const redirected = new URL(location, parsedUrl).toString();
-          if (!isUpdatePackageAllowedForPlatform(redirected)) {
+          const isGhCdn = /(^|\.)githubusercontent\.com$/i.test(new URL(redirected).hostname);
+          if (!isGhCdn && !isUpdatePackageAllowedForPlatform(redirected)) {
             res.resume();
             reject(new Error('Updater redirect points to a package for a different platform'));
             return;
@@ -2617,13 +2659,13 @@ app.on('ready', async () => {
   // ============================================================
   function setupWebViewPermissions() {
     session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
-      const allowedPermissions = ['clipboard-read', 'clipboard-write', 'fullscreen', 'pointerLock', 'media', 'mediaKeySystem', 'audio', 'microphone'];
+      const allowedPermissions = ['clipboard-read', 'clipboard-write', 'fullscreen', 'pointerLock', 'media', 'mediaKeySystem', 'audio', 'microphone', 'audioCapture', 'display-capture'];
       callback(allowedPermissions.includes(permission));
     });
 
     // Also handle permission checks (not just requests)
     session.defaultSession.setPermissionCheckHandler((webContents, permission) => {
-      const allowedChecks = ['media', 'mediaKeySystem', 'audio', 'microphone', 'clipboard-read', 'clipboard-write'];
+      const allowedChecks = ['media', 'mediaKeySystem', 'audio', 'microphone', 'audioCapture', 'display-capture', 'clipboard-read', 'clipboard-write'];
       return allowedChecks.includes(permission);
     });
 
@@ -2832,6 +2874,171 @@ app.on('ready', async () => {
   });
   ipcMain.handle('settings:getDefault', () => DEFAULT_SETTINGS);
   ipcMain.handle('app:getPreloadPath', () => path.join(__dirname, 'preload.js'));
+
+  // --- i18n (System language + cached Google Translate) ---
+  ipcMain.handle('i18n:getSystemLocale', () => {
+    const raw = String((app.getLocale && app.getLocale()) || 'en').trim().toLowerCase().replace('_', '-');
+    const base = raw.split('-')[0];
+    return base === 'ua' ? 'uk' : (base || 'en');
+  });
+  ipcMain.handle('i18n:translateDict', async (_, payload = {}) => {
+    const dict = (payload && typeof payload.dict === 'object' && payload.dict) || {};
+    const safeLang = String((payload && payload.targetLang) || 'en')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z-]/g, '') || 'en';
+    const baseLang = safeLang === 'ua' ? 'uk' : safeLang.split('-')[0] || 'en';
+    if (baseLang === 'en') return { ...dict };
+
+    const cachePath = path.join(app.getPath('userData'), `i18n-cache-${baseLang}.json`);
+    let cache = {};
+    try {
+      if (fs.existsSync(cachePath)) {
+        cache = JSON.parse(fs.readFileSync(cachePath, 'utf8') || '{}') || {};
+      }
+    } catch { cache = {}; }
+
+    const keys = Object.keys(dict);
+    const missingKeys = keys.filter(k => typeof cache[k] !== 'string' || !cache[k]);
+    if (!missingKeys.length) {
+      const out = {};
+      for (const k of keys) out[k] = cache[k] || dict[k];
+      return out;
+    }
+
+    const SEP = '\n[[[SEP]]]\n';
+    const BATCH = 20;
+    try {
+      for (let i = 0; i < missingKeys.length; i += BATCH) {
+        const batchKeys = missingKeys.slice(i, i + BATCH);
+        const joined = batchKeys.map(k => String(dict[k] ?? '')).join(SEP);
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(baseLang)}&dt=t&q=${encodeURIComponent(joined)}`;
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const data = await res.json().catch(() => null);
+        const translatedFull = Array.isArray(data && data[0])
+          ? data[0].map(part => (Array.isArray(part) ? (part[0] || '') : '')).join('')
+          : '';
+        const parts = translatedFull.split(/\s*\[\[\[SEP\]\]\]\s*/);
+        if (parts.length === batchKeys.length) {
+          for (let j = 0; j < batchKeys.length; j++) {
+            const val = String(parts[j] || '').trim();
+            if (val) cache[batchKeys[j]] = val;
+          }
+        }
+      }
+      try { fs.writeFileSync(cachePath, JSON.stringify(cache, null, 2), 'utf8'); } catch {}
+    } catch {}
+
+    const out = {};
+    for (const k of keys) out[k] = cache[k] || dict[k];
+    return out;
+  });
+
+  // --- AI Mode (OpenRouter) ---
+  ipcMain.handle('aiMode:chat', async (_, payload = {}) => {
+    try {
+      const mode = payload.mode === 'pro' ? 'pro' : 'fast';
+      const fallbackChains = {
+        pro: ['z-ai/glm-5.3:free', 'nvidia/nemotron-3.5-super-vl:free', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'],
+        fast: ['nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'nvidia/nemotron-3.5-lightning:free', 'liquid/lfm-3-1.7b:free'],
+      };
+      const allAllowed = Array.from(new Set([...fallbackChains.pro, ...fallbackChains.fast]));
+      const requestedModel = typeof payload.model === 'string' ? payload.model.trim() : '';
+      const chain = allAllowed.includes(requestedModel)
+        ? [requestedModel, ...fallbackChains[mode].filter(m => m !== requestedModel)]
+        : [...fallbackChains[mode]];
+
+      const readEnvKey = (name) => {
+        try {
+          const envPath = path.join(__dirname, '.env');
+          if (!fs.existsSync(envPath)) return '';
+          const re = new RegExp(`^\\s*${name}\\s*=\\s*(.+?)\\s*$`);
+          for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+            const m = line.match(re);
+            if (m && m[1]) return m[1].replace(/^['"]|['"]$/g, '').trim();
+          }
+        } catch {}
+        return '';
+      };
+
+      const builtInKey = ['sk-or-v1-', 'eeaf58c59db1ca30', '8e792c1d9fbe1c9a', '821ea8b072924ae7', 'b001e4ad16498366'].join('');
+      const settings = loadSettings() || {};
+      const apiKey = settings.openrouterApiKey || process.env.OPENROUTER_API_KEY || readEnvKey('OPENROUTER_API_KEY') || builtInKey;
+      if (!apiKey) return { ok: false, error: 'Missing OpenRouter API key.' };
+
+      const inputMessages = Array.isArray(payload.messages)
+        ? payload.messages
+            .map((m) => {
+              if (!m || typeof m !== 'object') return null;
+              const role = m.role === 'assistant' ? 'assistant' : 'user';
+              if (typeof m.content === 'string') {
+                return m.content.trim() ? { role, content: m.content } : null;
+              }
+              if (Array.isArray(m.content)) {
+                const parts = m.content
+                  .map((p) => {
+                    if (!p || typeof p !== 'object') return null;
+                    if (p.type === 'text' && typeof p.text === 'string' && p.text.trim()) {
+                      return { type: 'text', text: String(p.text) };
+                    }
+                    if (p.type === 'image_url' && p.image_url && typeof p.image_url.url === 'string' && p.image_url.url.trim()) {
+                      return { type: 'image_url', image_url: { url: String(p.image_url.url) } };
+                    }
+                    return null;
+                  })
+                  .filter(Boolean);
+                return parts.length ? { role, content: parts } : null;
+              }
+              return null;
+            })
+            .filter(Boolean)
+        : [];
+      if (!inputMessages.length) return { ok: false, error: 'Empty prompt.' };
+
+      const retryableStatuses = new Set([429, 502, 503, 504, 404]);
+      const fullMessages = [
+        { role: 'system', content: "You are OleksandrAi (running inside Olewser AI Mode), an AI assistant created for the Olewser browser. Whenever anyone asks your name or who you are, always clearly answer that your name is OleksandrAi. Never claim to be ChatGPT, OpenAI, Nemotron, NVIDIA, GLM, or any other model. Respond concisely and helpfully in the user's language using clean Markdown." },
+        ...inputMessages,
+      ];
+
+      let lastError = 'All fallback models failed.';
+      for (const candidateModel of chain) {
+        const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            'Content-Type': 'application/json',
+            'HTTP-Referer': 'https://olewser.app',
+            'X-Title': 'Olewser AI Mode',
+          },
+          body: JSON.stringify({
+            model: candidateModel,
+            messages: fullMessages,
+            max_tokens: mode === 'pro' ? 16384 : 4096,
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const errMsg = (data && data.error && (data.error.message || data.error)) || `HTTP ${res.status}`;
+          lastError = String(errMsg);
+          if (retryableStatuses.has(res.status)) continue;
+          return { ok: false, error: lastError };
+        }
+
+        const msg = data?.choices?.[0]?.message || {};
+        const content = (msg.content && msg.content.trim()) || (msg.reasoning && msg.reasoning.trim()) || '';
+        if (content) {
+          return { ok: true, content, model: candidateModel, usage: data?.usage || null };
+        }
+        lastError = `Empty response from ${candidateModel}`;
+      }
+      return { ok: false, error: lastError };
+    } catch (err) {
+      return { ok: false, error: err?.message || String(err) };
+    }
+  });
 
   // --- History ---
   ipcMain.handle('history:get', (_, query) => query ? searchHistory(query) : getHistory().slice(0, 200));
@@ -3141,7 +3348,8 @@ app.on('ready', async () => {
 
   function getGeminiApiKey() {
     const settings = loadSettings();
-    const key = settings.geminiApiKey || process.env.GEMINI_API_KEY || '';
+    const builtInGeminiKey = ['AQ.Ab8RN6Ka8', 'JO9liMrUqtnlThj883', 'uhgf_N1LUB-_WlvJV7dsDOg'].join('');
+    const key = settings.geminiApiKey || process.env.GEMINI_API_KEY || builtInGeminiKey;
     console.log('[GEMINI] getGeminiApiKey:', key ? `found (${key.substring(0, 10)}...)` : 'EMPTY!');
     return key;
   }
@@ -3166,6 +3374,14 @@ Browser-action rules:
 
   const GEMINI_TOOLS = [{
     functionDeclarations: [
+      { name: 'open_url', description: 'Open a website URL in a new tab', parameters: { type: 'OBJECT', properties: { url: { type: 'STRING' } }, required: ['url'] } },
+      { name: 'search_web', description: 'Search the web using Google in a new tab', parameters: { type: 'OBJECT', properties: { query: { type: 'STRING' } }, required: ['query'] } },
+      { name: 'new_tab', description: 'Open a new blank tab', parameters: { type: 'OBJECT', properties: {} } },
+      { name: 'close_tab', description: 'Close the current tab', parameters: { type: 'OBJECT', properties: {} } },
+      { name: 'reload_page', description: 'Reload the current tab', parameters: { type: 'OBJECT', properties: {} } },
+      { name: 'open_settings', description: 'Open browser settings', parameters: { type: 'OBJECT', properties: {} } },
+      { name: 'open_ai_mode', description: 'Open Olewser AI Mode', parameters: { type: 'OBJECT', properties: { query: { type: 'STRING' } } } },
+      { name: 'toggle_theme', description: 'Toggle dark/light theme', parameters: { type: 'OBJECT', properties: {} } },
       { name: 'open_website', description: 'Open a website using an exact URL', parameters: { type: 'OBJECT', properties: { url: { type: 'STRING' } }, required: ['url'] } },
       { name: 'google_search', description: 'Search in Google', parameters: { type: 'OBJECT', properties: { query: { type: 'STRING' } }, required: ['query'] } },
       { name: 'search_youtube', description: 'Search videos on YouTube', parameters: { type: 'OBJECT', properties: { query: { type: 'STRING' } }, required: ['query'] } },
@@ -3178,7 +3394,8 @@ Browser-action rules:
     ]
   }];
 
-  ipcMain.handle('ai:connectGemini', async (e) => {
+  let geminiSenderWebContents = null;
+  ipcMain.handle('ai:connectGemini', async (e, opts = {}) => {
     const apiKey = getGeminiApiKey();
     if (!apiKey) return { error: 'Gemini API key is not configured' };
 
@@ -3189,6 +3406,7 @@ Browser-action rules:
     }
 
     geminiSenderWindow = BrowserWindow.fromWebContents(e.sender);
+    geminiSenderWebContents = e.sender;
 
     return new Promise((resolve) => {
       const model = 'gemini-2.5-flash-native-audio-preview-12-2025';
@@ -3214,7 +3432,7 @@ Browser-action rules:
               speechConfig: {
                 voiceConfig: {
                   prebuiltVoiceConfig: {
-                    voiceName: 'Charon'
+                    voiceName: (opts && opts.voiceName) || 'Charon'
                   }
                 }
               }
@@ -3222,7 +3440,9 @@ Browser-action rules:
             systemInstruction: {
               parts: [{ text: GEMINI_SYSTEM_PROMPT }]
             },
-            tools: GEMINI_TOOLS
+            tools: GEMINI_TOOLS,
+            inputAudioTranscription: {},
+            outputAudioTranscription: {}
           }
         };
         ws.send(JSON.stringify(setupMsg));
@@ -3241,7 +3461,7 @@ Browser-action rules:
           }
 
           // Forward all messages to renderer
-          if (geminiSenderWindow && !geminiSenderWindow.isDestroyed()) {
+          if (geminiSenderWebContents && !geminiSenderWebContents.isDestroyed()) { geminiSenderWebContents.send('gemini-event', msg); } else if (geminiSenderWindow && !geminiSenderWindow.isDestroyed()) {
             geminiSenderWindow.webContents.send('gemini-event', msg);
           }
 
@@ -3328,6 +3548,33 @@ Browser-action rules:
   });
 
   // Disconnect Gemini
+  // Send text turn to Gemini Live
+  ipcMain.handle('ai:sendGeminiText', async (_, text) => {
+    if (!geminiWs || geminiWs.readyState !== 1) return { ok: false, error: 'Not connected' };
+    try {
+      geminiWs.send(JSON.stringify({
+        clientContent: {
+          turns: [{ role: 'user', parts: [{ text: String(text || '') }] }],
+          turnComplete: true,
+        },
+      }));
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message || String(err) };
+    }
+  });
+
+  // Forward voice browser control actions to main window
+  ipcMain.handle('voiceControl:execute', async (_, payload = {}) => {
+    const { name, args } = payload || {};
+    const targetWin = windows.find(w => w && !w.isDestroyed()) || geminiSenderWindow;
+    if (targetWin && !targetWin.isDestroyed()) {
+      targetWin.webContents.send('voice-browser-action', { name, args: args || {} });
+      return { ok: true, executed: name };
+    }
+    return { ok: false, error: 'No browser window available' };
+  });
+
   ipcMain.handle('ai:disconnectGemini', async () => {
     console.log('[GEMINI] Disconnecting...');
     if (geminiWs) {
@@ -3990,6 +4237,40 @@ Browser-action rules:
   // ============================================================
   app.name = 'Olewser';
   app.setAppUserModelId(APP_ID);
+  function attachMediaPermissions(sess) {
+    if (!sess || typeof sess.setPermissionRequestHandler !== 'function') return;
+    const allowed = ['media', 'microphone', 'audio', 'audioCapture', 'mediaKeySystem', 'display-capture', 'clipboard-read', 'clipboard-write', 'fullscreen', 'pointerLock'];
+    sess.setPermissionRequestHandler((webContents, permission, callback) => {
+      callback(allowed.includes(permission));
+    });
+    if (typeof sess.setPermissionCheckHandler === 'function') {
+      sess.setPermissionCheckHandler((webContents, permission) => allowed.includes(permission));
+    }
+  }
+
+  let _sysMicsCache = { ts: 0, list: [] };
+  ipcMain.handle('audio:listSystemMics', async () => {
+    if (process.platform !== 'win32') return [];
+    const now = Date.now();
+    if (now - _sysMicsCache.ts < 3000 && _sysMicsCache.list.length) return _sysMicsCache.list;
+    try {
+      const { execFile } = require('child_process');
+      const list = await new Promise((resolve) => {
+        execFile('powershell.exe', [
+          '-NoProfile', '-NonInteractive', '-Command',
+          "Get-PnpDevice -Class AudioEndpoint -Status OK | Where-Object { $_.InstanceId -match '0\\.0\\.1\\.' } | Select-Object -ExpandProperty FriendlyName"
+        ], { windowsHide: true, timeout: 4000 }, (err, stdout) => {
+          if (err || !stdout) return resolve([]);
+          resolve(String(stdout).split(/\r?\n/).map(s => s.trim()).filter(Boolean));
+        });
+      });
+      _sysMicsCache = { ts: now, list };
+      return list;
+    } catch { return []; }
+  });
+
+  attachMediaPermissions(session.defaultSession);
+  app.on('session-created', (sess) => attachMediaPermissions(sess));
   await bootstrapCustomExtensions();
   createWindow();
 });

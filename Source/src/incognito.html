@@ -99,11 +99,11 @@
 <body>
     <div class="container">
         <div class="incognito-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M3 7V5h18v2" />
-                <path d="M5 11l4 9h6l4-9" />
-                <path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M3 10h18M6 10l1.6-4.8A2 2 0 0 1 9.5 4h5a2 2 0 0 1 1.9 1.2L18 10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="8" cy="16" r="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                <path opacity="0.4" d="M11 16h2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </div>
         <h1>Режим инкогнито</h1>
@@ -126,6 +126,81 @@
         </div>
         <div class="badge">Incognito Mode</div>
     </div>
+    <script>
+        (async () => {
+            const I18N = {
+                uk: {
+                    pageTitle: 'Інкогніто — Olewser',
+                    title: 'Режим інкогніто',
+                    desc: 'Ви перебуваєте в приватному режимі. Ваша активність у цій вкладці не зберігається.',
+                    f1: 'Історія відвідувань не зберігається',
+                    f2: 'Файли cookie видаляються після закриття вкладки',
+                    f3: 'Дані форм не запам’ятовуються',
+                    f4: 'Завантажені файли залишаються на пристрої',
+                    badge: 'Режим інкогніто'
+                },
+                ru: {
+                    pageTitle: 'Инкогнито — Olewser',
+                    title: 'Режим инкогнито',
+                    desc: 'Вы находитесь в приватном режиме. Ваша активность в этой вкладке не сохраняется.',
+                    f1: 'История посещений не сохраняется',
+                    f2: 'Куки удаляются при закрытии вкладки',
+                    f3: 'Данные форм не запоминаются',
+                    f4: 'Загруженные файлы остаются на устройстве',
+                    badge: 'Режим инкогнито'
+                },
+                en: {
+                    pageTitle: 'Incognito — Olewser',
+                    title: 'Incognito Mode',
+                    desc: 'You are browsing privately. Your activity in this tab will not be saved.',
+                    f1: 'Browsing history is not saved',
+                    f2: 'Cookies are cleared when the tab is closed',
+                    f3: 'Form data is not remembered',
+                    f4: 'Downloaded files remain on your device',
+                    badge: 'Incognito Mode'
+                },
+                sk: {
+                    pageTitle: 'Inkognito — Olewser',
+                    title: 'Režim inkognito',
+                    desc: 'Nachádzate sa v súkromnom režime. Vaša aktivita na tejto karte sa neukladá.',
+                    f1: 'História prehliadania sa neukladá',
+                    f2: 'Súbory cookie sa po zatvorení karty vymažú',
+                    f3: 'Údaje z formulárov sa nepamätajú',
+                    f4: 'Stiahnuté súbory zostávajú v zariadení',
+                    badge: 'Režim inkognito'
+                }
+            };
+            let lang = localStorage.getItem('language') || 'system';
+            try {
+                const s = await window.olewser?.settings?.load?.();
+                if (s && s.language) lang = s.language;
+            } catch {}
+            if (lang === 'system') {
+                try {
+                    const sys = await window.olewser?.i18n?.getSystemLocale?.();
+                    lang = sys || (navigator.language || 'en').slice(0, 2).toLowerCase();
+                } catch {
+                    lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+                }
+            }
+            if (lang === 'ua') lang = 'uk';
+            const dict = I18N[lang] || I18N.en;
+            document.documentElement.lang = I18N[lang] ? lang : 'en';
+            document.title = dict.pageTitle;
+            document.querySelector('h1').textContent = dict.title;
+            document.querySelector('.desc').textContent = dict.desc;
+            const feats = document.querySelectorAll('.feature');
+            [dict.f1, dict.f2, dict.f3, dict.f4].forEach((txt, i) => {
+                if (feats[i]) {
+                    const dot = feats[i].querySelector('.feature-dot');
+                    feats[i].textContent = '';
+                    if (dot) feats[i].appendChild(dot);
+                    feats[i].appendChild(document.createTextNode(txt));
+                }
+            });
+            document.querySelector('.badge').textContent = dict.badge;
+        })();
+    </script>
 </body>
 
 </html>

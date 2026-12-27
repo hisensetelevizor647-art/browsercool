@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 
 <head>
@@ -29,8 +29,22 @@
                 <img src="../Olewser LOGO/7.png" alt="O" class="logo-img">
             </div>
 
+            <!-- Vertical Tabs Toggle (visible in vertical tabs mode) -->
+            <button id="btn-vertical-tabs-toggle" class="vtabs-toggle-btn" title="Показать/скрыть панель вкладок">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="3" width="20" height="18" rx="4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    <path opacity="0.4" d="M8.5 3V21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    <path opacity="0.4" d="M5 8H6M5 12H6M5 16H6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+
             <!-- Tab Counter -->
-            <div class="tab-counter" id="tab-counter" title="Открытых вкладок">1</div>
+            <button type="button" class="tab-counter" id="tab-counter" title="Список усіх відкритих вкладок">
+                <span id="tab-counter-num">1</span>
+                <svg class="tab-counter-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none">
+                    <path d="M19.92 8.95L13.4 15.47C12.63 16.24 11.37 16.24 10.6 15.47L4.08 8.95" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
 
             <!-- Tabs Container -->
             <div id="tab-strip" class="tab-strip">
@@ -39,93 +53,60 @@
                 </div>
                 <!-- + button right after tabs -->
                 <button id="btn-new-tab" class="btn-new-tab" title="Новая вкладка (Ctrl+T)">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                        <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                    </svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M6 12H18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 18V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
             </div>
-
             <!-- Window Controls -->
             <div class="window-controls">
                 <button id="btn-minimize" class="window-btn" title="Свернуть">
-                    <svg width="12" height="12" viewBox="0 0 12 12">
-                        <path d="M2 6h8" stroke="currentColor" stroke-width="1.2" />
-                    </svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 12H18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
                 <button id="btn-maximize" class="window-btn" title="Развернуть">
-                    <svg width="12" height="12" viewBox="0 0 12 12">
-                        <rect x="2" y="2" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"
-                            fill="none" />
-                    </svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M4 9H20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
                 <button id="btn-close" class="window-btn window-btn-close" title="Закрыть">
-                    <svg width="12" height="12" viewBox="0 0 12 12">
-                        <path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-                    </svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
             </div>
         </div>
 
         <!-- Fullscreen menu toggle button (only visible in fullscreen) -->
         <button id="btn-fs-toggle" class="fs-toggle-btn" title="Скрыть/показать меню">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <polyline points="18 15 12 9 6 15"></polyline>
-            </svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19.92 15.05L13.4 8.53C12.63 7.76 11.37 7.76 10.6 8.53L4.08 15.05" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
 
         <!-- === NAVIGATION BAR === -->
         <div id="navbar" class="navbar">
             <!-- Sidebar Toggle -->
             <button id="btn-sidebar" class="nav-btn" title="Боковая панель">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <rect x="1.5" y="2" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.2"
-                        fill="none" />
-                    <path d="M5.5 2v12" stroke="currentColor" stroke-width="1.2" />
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="18" rx="4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M8.5 3V21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <button id="btn-toggle-quickbar" class="nav-btn quickbar-toggle-btn" title="Сховати/показати верхню панель">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 15L12 9L6 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </button>
 
             <!-- Navigation Buttons -->
             <div class="nav-buttons">
                 <button id="btn-back" class="nav-btn" title="Назад (Alt+←)" disabled>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                    </svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 19.92L8.48 13.4C7.71 12.63 7.71 11.37 8.48 10.6L15 4.08" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
                 <button id="btn-forward" class="nav-btn" title="Вперёд (Alt+→)" disabled>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                    </svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8.91 19.92L15.43 13.4C16.2 12.63 16.2 11.37 15.43 10.6L8.91 4.08" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
                 <button id="btn-reload" class="nav-btn" title="Перезагрузить (Ctrl+R)">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M13.5 8a5.5 5.5 0 11-1.6-3.9" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" />
-                        <path d="M13.5 2v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                    </svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C15.3 3 18.18 4.78 19.74 7.42" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M21 3V8H16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
                 <button id="btn-home" class="nav-btn" title="Домой">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M2 8l6-5.5L14 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                        <path d="M4 7v5.5a1 1 0 001 1h6a1 1 0 001-1V7" stroke="currentColor" stroke-width="1.3"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9.02 2.84L3.63 7.04C2.73 7.74 2 9.23 2 10.36V17.77C2 20.09 3.89 21.99 6.21 21.99H17.79C20.11 21.99 22 20.09 22 17.78V10.5C22 9.29 21.19 7.74 20.2 7.05L14.02 2.72C12.62 1.74 10.37 1.79 9.02 2.84Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M12 17.99V14.99" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
             </div>
 
             <!-- URL Bar -->
             <div id="url-bar-container" class="url-bar-container">
                 <div class="url-security-icon" id="security-icon" title="Соединение">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                        <rect x="3" y="6" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"
-                            fill="none" />
-                        <path d="M5 6V4.5a2 2 0 014 0V6" stroke="currentColor" stroke-width="1.2"
-                            stroke-linecap="round" />
-                    </svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M17 22H7C3 22 2 21 2 17V15C2 11 3 10 7 10H17C21 10 22 11 22 15V17C22 21 21 22 17 22Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M12 18.5C13.38 18.5 14.5 17.38 14.5 16C14.5 14.62 13.38 13.5 12 13.5C10.62 13.5 9.5 14.62 9.5 16C9.5 17.38 10.62 18.5 12 18.5Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </div>
                 <input type="text" id="url-input" class="url-input" placeholder="Введите адрес или поисковый запрос"
                     spellcheck="false" autocomplete="off">
@@ -134,40 +115,25 @@
                 <div class="url-actions">
                     <!-- Page load time -->
                     <span id="page-load-time" class="page-load-time" style="display:none">0ms</span>
+                    <!-- AI Mode -->
+                    <button id="btn-ai-mode" class="url-ai-mode-btn" title="Olewser AI Mode">
+                        <img src="../Olewser LOGO/7.png" alt="AI" class="url-ai-mode-icon">
+                        <span>AI Mode</span>
+                    </button>
                     <!-- Copy URL -->
                     <button id="url-copy" class="url-action-btn" title="Копировать URL">
-                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                            <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.1"
-                                fill="none" />
-                            <path d="M3 10V3.5A.5.5 0 013.5 3H10" stroke="currentColor" stroke-width="1.1"
-                                stroke-linecap="round" />
-                        </svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M16 12.9V17.1C16 20.6 14.6 22 11.1 22H6.9C3.4 22 2 20.6 2 17.1V12.9C2 9.4 3.4 8 6.9 8H11.1C14.6 8 16 9.4 16 12.9Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M22 6.9V11.1C22 14.6 20.6 16 17.1 16H16V12.9C16 9.4 14.6 8 11.1 8H8V6.9C8 3.4 9.4 2 12.9 2H17.1C20.6 2 22 3.4 22 6.9Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
                     <!-- QR Code -->
                     <button id="url-qr" class="url-action-btn" title="QR-код страницы">
-                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                            <rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1"
-                                fill="none" />
-                            <rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1"
-                                fill="none" />
-                            <rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1"
-                                fill="none" />
-                            <rect x="9" y="9" width="3" height="3" rx="0.5" stroke="currentColor" stroke-width="1"
-                                fill="none" />
-                        </svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M14 14H17V17H14V14ZM18 18H21V21H18V18ZM14 21H15M21 14H20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
                     <!-- Bookmark -->
                     <button id="url-bookmark" class="url-action-btn" title="Добавить в закладки">
-                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                            <path d="M3 2h8v10.5L7 10l-4 2.5V2z" stroke="currentColor" stroke-width="1.1"
-                                stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                        </svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M16.82 2H7.18C5.05 2 3.32 3.74 3.32 5.86V19.95C3.32 21.75 4.61 22.51 6.19 21.64L11.07 18.93C11.59 18.64 12.43 18.64 12.94 18.93L17.82 21.64C19.4 22.52 20.69 21.76 20.69 19.95V5.86C20.68 3.74 18.95 2 16.82 2Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M9.25 9.05H14.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
                     <div class="url-clear" id="url-clear" title="Очистить">
-                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                            <path d="M4 4l6 6M10 4l-6 6" stroke="currentColor" stroke-width="1.2"
-                                stroke-linecap="round" />
-                        </svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </div>
                 </div>
             </div>
@@ -175,19 +141,12 @@
             <!-- Feature Buttons -->
             <div class="feature-buttons">
                 <button id="btn-frost" class="feature-btn active" title="Frost Mode — Заморозка вкладок">
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                        <path d="M9 1v16M1 9h16M3.3 3.3l11.4 11.4M14.7 3.3L3.3 14.7" stroke="currentColor"
-                            stroke-width="1.2" stroke-linecap="round" />
-                        <circle cx="9" cy="9" r="2" stroke="currentColor" stroke-width="1" />
-                    </svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2V22M2 12H22" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M4.93 4.93L19.07 19.07M19.07 4.93L4.93 19.07" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     <span class="frost-badge" id="frost-badge" style="display:none">0</span>
                 </button>
 
                 <button id="btn-pulse" class="feature-btn" title="Pulse — Статистика защиты">
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                        <path d="M1 9h3l2-5 3 10 2-7 2 4h4" stroke="currentColor" stroke-width="1.3"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2 12H6L9 4L13 20L16 9L18 12H22" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     <span class="pulse-dot" id="pulse-dot"></span>
                 </button>
 
@@ -195,40 +154,28 @@
                     <img src="assets/ai-open-icon.png" alt="AI" class="ai-btn-icon">
                 </button>
 
-                <button id="btn-screenshot" class="feature-btn" title="Скриншот страницы">
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                        <rect x="2" y="4" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.2"
-                            fill="none" />
-                        <circle cx="9" cy="10" r="3" stroke="currentColor" stroke-width="1.2" fill="none" />
-                        <path d="M6 4V3h6v1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                <button id="btn-voice-mode" class="feature-btn" title="Голосовий режим (Olewser Voice)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3v18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                        <path opacity="0.4" d="M8 7v10M16 7v10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                        <path d="M4 10v4M20 10v4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
                     </svg>
+                </button>
+
+                <button id="btn-screenshot" class="feature-btn" title="Скриншот страницы">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.76 22H17.24C20 22 21.1 20.31 21.23 18.25L21.75 9.99C21.89 7.83 20.17 6 18 6C17.39 6 16.83 5.65 16.55 5.11L15.83 3.66C15.37 2.75 14.17 2 13.15 2H10.86C9.83 2 8.63 2.75 8.17 3.66L7.45 5.11C7.17 5.65 6.61 6 6 6C3.83 6 2.11 7.83 2.25 9.99L2.77 18.25C2.89 20.31 4 22 6.76 22Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><circle opacity="0.4" cx="12" cy="14" r="3.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10.5 8H13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
 
                 <button id="btn-pwa" class="feature-btn" title="Install as App (PWA)">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                        <rect x="5" y="3" width="14" height="18" rx="3" stroke="currentColor" stroke-width="1.5"
-                            fill="none" />
-                        <path d="M9 7h6M12 11v6M9 14h6" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 6H14M12 11V16M9.5 13.5H14.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
 
                 <button id="btn-downloads" class="feature-btn" title="Загрузки">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                        <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                        <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" />
-                    </svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M21 15V18C21 19.66 19.66 21 18 21H6C4.34 21 3 19.66 3 18V15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 3V15M12 15L7.5 10.5M12 15L16.5 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
 
                 <button id="btn-menu" class="feature-btn" title="Меню (Ctrl+K)">
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                        <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.3"
-                            stroke-linecap="round" />
-                    </svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 7H21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M3 12H21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M3 17H21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
             </div>
         </div>
@@ -251,6 +198,11 @@
             <div id="quick-access-list" class="quick-access-list">
                 <!-- Quick access items injected by JS -->
             </div>
+            <button id="quick-access-hide" class="quick-access-hide" title="Сховати панель">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 15L12 9L6 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
         </div>
 
         <!-- === Bookmarks Bar === -->
@@ -280,46 +232,43 @@
 
         <!-- === MAIN CONTENT AREA === -->
         <div class="main-content">
+            <!-- === VERTICAL TABS SIDEBAR === -->
+            <aside id="vertical-tabs-sidebar" class="vertical-tabs-sidebar" aria-label="Vertical tabs">
+                <div class="vertical-tabs-header">
+                    <div class="vtabs-brand">
+                        <img src="../Olewser LOGO/7.png" alt="Olewser" class="vtabs-brand-logo">
+                        <span class="vtabs-brand-name">Olewser</span>
+                        <span class="vtabs-count-badge" id="vtabs-count-badge">1</span>
+                    </div>
+                    <button id="btn-vertical-tabs-collapse" class="vertical-tabs-collapse-btn" title="Скрыть панель вкладок">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                            <path d="M11 17L6 12L11 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                            <path opacity="0.4" d="M18 17L13 12L18 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div id="vertical-tabs-slot" class="vertical-tabs-slot"></div>
+            </aside>
             <!-- === SIDEBAR === -->
             <div id="sidebar" class="sidebar" style="display:none">
                 <div class="sidebar-tabs">
                     <button class="sidebar-tab active" data-panel="bookmarks" title="Закладки">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M3 2h10v12l-5-3-5 3V2z" stroke="currentColor" stroke-width="1.2" fill="none" />
-                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M16.82 2H7.18C5.05 2 3.32 3.74 3.32 5.86V19.95C3.32 21.75 4.61 22.51 6.19 21.64L11.07 18.93C11.59 18.64 12.43 18.64 12.94 18.93L17.82 21.64C19.4 22.52 20.69 21.76 20.69 19.95V5.86C20.68 3.74 18.95 2 16.82 2Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M9.25 9.05H14.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
                     <button class="sidebar-tab" data-panel="history" title="История">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2" fill="none" />
-                            <path d="M8 4v4l3 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
                     <button class="sidebar-tab" data-panel="downloads" title="Загрузки">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M8 2v8M5 7l3 3 3-3M3 12h10" stroke="currentColor" stroke-width="1.2"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M21 15V18C21 19.66 19.66 21 18 21H6C4.34 21 3 19.66 3 18V15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 3V15M12 15L7.5 10.5M12 15L16.5 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
                     <button class="sidebar-tab" data-panel="notes" title="Заметки">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"
-                                fill="none" />
-                            <path d="M6 5h4M6 7.5h4M6 10h2" stroke="currentColor" stroke-width="1"
-                                stroke-linecap="round" />
-                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="2" width="16" height="20" rx="3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M8.5 8H15.5M8.5 12H15.5M8.5 16H12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
                     <button class="sidebar-tab" data-panel="readinglist" title="Отложенное">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M2 3h12M2 6.5h12M2 10h8M2 13h5" stroke="currentColor" stroke-width="1.2"
-                                stroke-linecap="round" />
-                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 6H21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M3 10.5H21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M3 15H15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M3 19.5H11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
                     <button class="sidebar-tab" data-panel="settings" title="Настройки">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.2" fill="none" />
-                            <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13"
-                                stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15Z" opacity="0.4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M2 12.88V11.12C2 10.08 2.85 9.22 3.9 9.22C5.71 9.22 6.45 7.94 5.54 6.37C5.02 5.47 5.33 4.3 6.24 3.78L7.97 2.79C8.76 2.32 9.78 2.6 10.25 3.39L10.36 3.58C11.26 5.15 12.74 5.15 13.65 3.58L13.76 3.39C14.23 2.6 15.25 2.32 16.04 2.79L17.77 3.78C18.68 4.3 18.99 5.47 18.47 6.37C17.56 7.94 18.3 9.22 20.11 9.22C21.15 9.22 22.01 10.07 22.01 11.12V12.88C22.01 13.92 21.16 14.78 20.11 14.78C18.3 14.78 17.56 16.06 18.47 17.63C18.99 18.54 18.68 19.7 17.77 20.22L16.04 21.21C15.25 21.68 14.23 21.4 13.76 20.61L13.65 20.42C12.75 18.85 11.27 18.85 10.36 20.42L10.25 20.61C9.78 21.4 8.76 21.68 7.97 21.21L6.24 20.22C5.33 19.7 5.02 18.53 5.54 17.63C6.45 16.06 5.71 14.78 3.9 14.78C2.85 14.78 2 13.92 2 12.88Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
                 </div>
                 <div class="sidebar-content">
@@ -349,10 +298,7 @@
     <div id="command-palette" class="command-palette-overlay" style="display:none">
         <div class="command-palette">
             <div class="command-palette-header">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                    <circle cx="7.5" cy="7.5" r="5" stroke="currentColor" stroke-width="1.5" fill="none" />
-                    <path d="M11.5 11.5L16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                </svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M21 21L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 <input type="text" id="command-input" class="command-input"
                     placeholder="Искать вкладки, команды, историю..." autofocus spellcheck="false">
                 <kbd class="command-kbd">ESC</kbd>
@@ -371,10 +317,7 @@
     <div id="pulse-panel" class="pulse-panel" style="display:none">
         <div class="pulse-header">
             <h3>
-                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" style="vertical-align: -2px">
-                    <path d="M1 9h3l2-5 3 10 2-7 2 4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"
-                        stroke-linejoin="round" />
-                </svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align: -2px"><path d="M2 12H6L9 4L13 20L16 9L18 12H22" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 Pulse
             </h3>
             <button id="pulse-close" class="panel-close-btn" title="Закрыть">✕</button>
@@ -426,6 +369,10 @@
         </div>
         <iframe id="oleksandrai-frame" src="oleksandrai/index.html" title="OleksandrAi"></iframe>
     </div>
+    <!-- ============ VOICE LIVE POPOVER ============ -->
+    <div id="voice-live-popover" class="voice-live-popover" style="display:none">
+        <iframe id="voice-live-frame" src="" title="Olewser Voice" allow="microphone; autoplay"></iframe>
+    </div>
     <!-- ============ DOWNLOADS PANEL ============ -->
     <div id="downloads-panel" class="downloads-panel" style="display:none">
         <div class="downloads-panel-header">
@@ -448,6 +395,9 @@
             <span class="tab-switcher-title">Open tabs</span>
             <span id="tab-switcher-count" class="tab-switcher-count">0</span>
         </div>
+        <div class="tab-switcher-search-wrap">
+            <input type="text" id="tab-switcher-search" class="tab-switcher-search" placeholder="Поиск вкладок..." spellcheck="false" autocomplete="off">
+        </div>
         <div id="tab-switcher-list" class="tab-switcher-list"></div>
     </div>
 
@@ -459,9 +409,7 @@
     <!-- ============ DOWNLOAD PROGRESS BAR ============ -->
     <div id="download-bar" class="download-bar" style="display:none">
         <div class="download-bar-info">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
-            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M21 15V18C21 19.66 19.66 21 18 21H6C4.34 21 3 19.66 3 18V15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 3V15M12 15L7.5 10.5M12 15L16.5 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
             <span id="download-bar-name" class="download-bar-name">file.zip</span>
             <span id="download-bar-stats" class="download-bar-stats">0%</span>
         </div>

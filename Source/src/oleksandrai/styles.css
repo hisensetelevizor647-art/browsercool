@@ -86,7 +86,7 @@ button,
 .search-mode i,
 .camera-mode i {
   color: inherit !important;
-  fill: currentColor !important;
+  fill: none !important;
   stroke: currentColor !important;
 }
 

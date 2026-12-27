@@ -27,6 +27,28 @@ contextBridge.exposeInMainWorld('olewser', {
         onChanged: (cb) => ipcRenderer.on('settings-changed', (_, data) => cb(data)),
     },
 
+    // --- AI Mode (OpenRouter) ---
+    aiMode: {
+        chat: (payload) => ipcRenderer.invoke('aiMode:chat', payload),
+    },
+
+    // --- Voice Control ---
+    voiceControl: {
+        execute: (name, args) => ipcRenderer.invoke('voiceControl:execute', { name, args }),
+        onAction: (cb) => ipcRenderer.on('voice-browser-action', (_, d) => cb(d)),
+    },
+
+    // --- i18n ---
+    i18n: {
+        getSystemLocale: () => ipcRenderer.invoke('i18n:getSystemLocale'),
+        translateDict: (payload) => ipcRenderer.invoke('i18n:translateDict', payload),
+    },
+
+    // --- Audio ---
+    audio: {
+        listSystemMics: () => ipcRenderer.invoke('audio:listSystemMics'),
+    },
+
     // --- History ---
     history: {
         get: (query) => ipcRenderer.invoke('history:get', query),
@@ -186,11 +208,12 @@ contextBridge.exposeInMainWorld('olewser', {
         sendSDP: (token, sdp) => ipcRenderer.invoke('ai:sendSDP', { token, sdp }),
         describeScreen: (base64) => ipcRenderer.invoke('ai:describeScreen', base64),
         // Gemini Live API
-        connectGemini: () => ipcRenderer.invoke('ai:connectGemini'),
+        connectGemini: (opts) => ipcRenderer.invoke('ai:connectGemini', opts),
         disconnectGemini: () => ipcRenderer.invoke('ai:disconnectGemini'),
         sendGeminiAudio: (base64) => ipcRenderer.invoke('ai:sendGeminiAudio', base64),
         sendGeminiImage: (base64) => ipcRenderer.invoke('ai:sendGeminiImage', base64),
         sendGeminiToolResponse: (functionResponses) => ipcRenderer.invoke('ai:sendGeminiToolResponse', { functionResponses }),
+        sendGeminiText: (text) => ipcRenderer.invoke('ai:sendGeminiText', text),
         onGeminiEvent: (cb) => ipcRenderer.on('gemini-event', (_, msg) => cb(msg)),
         removeGeminiListeners: () => ipcRenderer.removeAllListeners('gemini-event'),
         // Provider

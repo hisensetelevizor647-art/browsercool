@@ -1,7 +1,7 @@
 {
     "name": "olewser",
     "productName": "Olewser",
-    "version": "1.0.16",
+    "version": "1.0.17",
     "description": "Olewser - Fast, Dark, Minimal Web Browser",
     "main": "main.js",
     "scripts": {
@@ -104,12 +104,13 @@
         "extraResources": [],
         "asar": true,
         "nsis": {
-            "oneClick": false,
-            "allowToChangeInstallationDirectory": false,
+            "oneClick": true,
             "perMachine": false,
             "differentialPackage": false,
+            "deleteAppDataOnUninstall": false,
+            "runAfterFinish": true,
             "guid": "c5598129-e85d-455b-9d41-3b7c4a30e84b",
-            "createDesktopShortcut": "always",
+            "createDesktopShortcut": true,
             "createStartMenuShortcut": true,
             "shortcutName": "Olewser",
             "artifactName": "Olewser-Setup-${version}.exe",
