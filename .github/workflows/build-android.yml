@@ -10,6 +10,9 @@ on:
       - "android/**"
       - ".github/workflows/build-android.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -40,7 +43,9 @@ jobs:
       - name: Prepare versioned APK filename
         run: |
           APP_VERSION=$(grep '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//' | cut -d '+' -f1)
+          DESKTOP_VERSION=$(node -p "require('../Source/package.json').version")
           echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+          echo "DESKTOP_VERSION=$DESKTOP_VERSION" >> "$GITHUB_ENV"
           cp build/app/outputs/flutter-apk/app-release.apk "Olewser-v${APP_VERSION}-github.apk"
 
       - name: Upload APK artifact
@@ -48,3 +53,14 @@ jobs:
         with:
           name: Olewser-v${{ env.APP_VERSION }}-github
           path: android/Olewser-v${{ env.APP_VERSION }}-github.apk
+
+      - name: Publish APK to GitHub Release
+        uses: ncipollo/release-action@v1
+        with:
+          tag: v${{ env.DESKTOP_VERSION }}
+          name: Olewser v${{ env.DESKTOP_VERSION }}
+          allowUpdates: true
+          replacesArtifacts: true
+          draft: false
+          prerelease: false
+          artifacts: android/Olewser-v${{ env.APP_VERSION }}-github.apk
