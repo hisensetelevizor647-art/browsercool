@@ -1,14 +1,19 @@
 class AppConfig {
   const AppConfig._();
 
+  static const String appVersion = '1.1.2';
+  static const String githubRepo = 'hisensetelevizor647-art/browsercool';
+  static const String githubReleasesApiUrl =
+      'https://api.github.com/repos/hisensetelevizor647-art/browsercool/releases?per_page=10';
+
   static const String _gPartA = 'AQ.Ab8RN6Ka8';
   static const String _gPartB = 'JO9liMrUqtnlThj883';
   static const String _gPartC = 'uhgf_N1LUB-_WlvJV7dsDOg';
 
-  static const String _orPartA = 'sk-or-';
-  static const String _orPartB = 'v1-ef80f1822cf41c14';
-  static const String _orPartC = '2f21d58301c2f9c9';
-  static const String _orPartD = 'bf9f1d0b646127db959adb10b7095105';
+  static const String _orPartA = 'sk-or-v1-';
+  static const String _orPartB = 'eeaf58c59db1ca30';
+  static const String _orPartC = '8e792c1d9fbe1c9a';
+  static const String _orPartD = '821ea8b072924ae7b001e4ad16498366';
 
   static const String _definedGeminiApiKey = String.fromEnvironment(
     'GEMINI_API_KEY',
@@ -36,7 +41,7 @@ class AppConfig {
   static const String _definedDirectApkUrl = String.fromEnvironment(
     'ANDROID_APK_URL',
     defaultValue:
-        'https://github.com/shulianskyioleksandr/olewser-android/releases/latest/download/Olewser-Android-release.apk',
+        'https://github.com/hisensetelevizor647-art/browsercool/releases/latest/download/Olewser-v1.1.2-github.apk',
   );
 
   static String get geminiApiKey {

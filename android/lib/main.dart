@@ -372,6 +372,33 @@ class _BrowserHomePageState extends State<BrowserHomePage> {
     _promptController.addListener(_handlePromptTextChanged);
     _seedInitialAiSession();
     _loadPreferencesAndStart();
+    Future<void>.delayed(
+      const Duration(seconds: 3),
+      _checkForAppUpdateInBackground,
+    );
+  }
+
+  Future<void> _checkForAppUpdateInBackground() async {
+    final AppUpdateInfo info = await AppUpdater.checkLatestGithubRelease();
+    if (!mounted || !info.hasUpdate) {
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Доступне оновлення Olewser v${info.latestVersion}'),
+        duration: const Duration(seconds: 8),
+        action: SnackBarAction(
+          label: 'Оновити',
+          onPressed: () {
+            if (!mounted) return;
+            showDialog<void>(
+              context: context,
+              builder: (_) => UpdateDownloadDialog(initialInfo: info),
+            );
+          },
+        ),
+      ),
+    );
   }
 
   @override

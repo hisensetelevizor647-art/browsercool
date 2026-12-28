@@ -9,13 +9,18 @@ on:
         description: "Build version (for example: 1.0.2)"
         required: false
         default: ""
+      prerelease:
+        description: "Publish as test pre-release (hidden from public website & auto-update)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
 
 jobs:
   build-macos:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     defaults:
       run:
         working-directory: Source
@@ -159,7 +164,7 @@ jobs:
           allowUpdates: true
           replacesArtifacts: true
           draft: false
-          prerelease: false
+          prerelease: ${{ inputs.prerelease || false }}
           artifacts: |
             Source/dist-macos/*.dmg
             Source/dist-macos/*.zip
