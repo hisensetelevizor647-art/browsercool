@@ -48,3 +48,6 @@ app.*.map.json
 # Local generated installers and temporary files
 *.apk
 _tmp_*.dart
+android/key.properties
+*.jks
+*.keystore

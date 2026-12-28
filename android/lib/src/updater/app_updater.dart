@@ -59,7 +59,7 @@ class AppUpdater {
       ).timeout(const Duration(seconds: 12));
 
       if (res.statusCode < 200 || res.statusCode >= 300) {
-        return const AppUpdateInfo(
+        return AppUpdateInfo(
           hasUpdate: false,
           currentVersion: current,
           latestVersion: current,
@@ -70,7 +70,7 @@ class AppUpdater {
 
       final dynamic decoded = jsonDecode(res.body);
       if (decoded is! List) {
-        return const AppUpdateInfo(
+        return AppUpdateInfo(
           hasUpdate: false,
           currentVersion: current,
           latestVersion: current,
@@ -124,7 +124,7 @@ class AppUpdater {
       debugPrint('Check GitHub release error: $e');
     }
 
-    return const AppUpdateInfo(
+    return AppUpdateInfo(
       hasUpdate: false,
       currentVersion: current,
       latestVersion: current,
