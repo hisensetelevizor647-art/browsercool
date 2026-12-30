@@ -700,6 +700,7 @@
                 }
                 refreshMicList();
                 captureCtx = new AudioContext({ sampleRate: 16000 });
+                if (captureCtx.state === 'suspended') await captureCtx.resume();
                 const capUrl = URL.createObjectURL(new Blob([CAPTURE_WORKLET_CODE], { type: 'application/javascript' }));
                 await captureCtx.audioWorklet.addModule(capUrl);
                 const src = captureCtx.createMediaStreamSource(mediaStream);
@@ -758,7 +759,17 @@
                     if (!msg) return;
                     if (msg.type === 'error' || msg.error) { setStatus('error', 'Помилка'); return; }
                     if (msg.type === 'closed') {
-                        isConnected = false; updateButtons(); setStatus('', 'Готовий'); return;
+                        isConnected = false;
+                        stopAudioPipelines();
+                        updateButtons();
+                        if (!userInitiatedDisconnect && reconnectAttempts < 3) {
+                            reconnectAttempts++;
+                            setStatus('connecting', 'Перепідключення...');
+                            setTimeout(() => { if (!userInitiatedDisconnect && !isConnected) connectSession(); }, 1200);
+                            return;
+                        }
+                        setStatus('', 'Готовий');
+                        return;
                     }
                     if (msg.serverContent) {
                         const sc = msg.serverContent;
@@ -767,7 +778,10 @@
                             aiLevel = 0;
                             setStatus('listening', 'Слухаю');
                         }
-                        if (sc.inputTranscription && sc.inputTranscription.text) userTranscript.textContent = sc.inputTranscription.text;
+                        if (sc.inputTranscription && sc.inputTranscription.text) {
+                            userTranscript.textContent = sc.inputTranscription.text;
+                            aiTranscript.textContent = '';
+                        }
                         if (sc.outputTranscription && sc.outputTranscription.text) aiTranscript.textContent += sc.outputTranscription.text;
                         if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
                             for (const part of sc.modelTurn.parts) {
@@ -789,7 +803,7 @@
                             }
                             functionResponses.push({ id: fc.id, name: fc.name, response: result });
                         }
-                        if (api?.ai?.sendGeminiToolResponse) await api.ai.sendGeminiToolResponse({ functionResponses });
+                        if (api?.ai?.sendGeminiToolResponse) await api.ai.sendGeminiToolResponse(functionResponses);
                     }
                 });
             }
@@ -803,8 +817,12 @@
                 iconMicOff.style.display = isMuted ? '' : 'none';
             }
 
+            let userInitiatedDisconnect = false;
+            let reconnectAttempts = 0;
+
             async function connectSession() {
                 if (isConnected) return;
+                userInitiatedDisconnect = false;
                 setStatus('connecting', 'З’єднання...');
                 aiTranscript.textContent = '';
                 try {
@@ -812,6 +830,7 @@
                     if (!api?.ai?.connectGemini) { setStatus('error', 'Немає bridge'); return; }
                     const res = await api.ai.connectGemini({ voiceName: voiceSelect.value || 'Charon' });
                     if (res && res.error) { setStatus('error', 'Помилка'); return; }
+                    reconnectAttempts = 0;
                     isConnected = true;
                     updateButtons();
                     setStatus('listening', 'Слухаю');
@@ -822,6 +841,7 @@
             }
 
             function disconnectSession() {
+                userInitiatedDisconnect = true;
                 isConnected = false;
                 stopAudioPipelines();
                 if (api?.ai?.disconnectGemini) {

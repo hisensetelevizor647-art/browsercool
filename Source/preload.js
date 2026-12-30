@@ -164,6 +164,7 @@ contextBridge.exposeInMainWorld('olewser', {
         getInfo: () => ipcRenderer.invoke('app:getInfo'),
         getPath: (name) => ipcRenderer.invoke('app:getPath', name),
         getPreloadPath: () => ipcRenderer.invoke('app:getPreloadPath'),
+        getApiKeys: () => ipcRenderer.invoke('app:getApiKeys'),
         getDefaultBrowserStatus: () => ipcRenderer.invoke('app:getDefaultBrowserStatus'),
         setDefaultBrowser: () => ipcRenderer.invoke('app:setDefaultBrowser'),
         openDefaultAppsSettings: () => ipcRenderer.invoke('app:openDefaultAppsSettings'),

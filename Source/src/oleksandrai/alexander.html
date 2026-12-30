@@ -4386,12 +4386,22 @@
         accept=".txt,.pdf,.jpg,.jpeg,.png,.doc,.docx,image/*">
 
     <script>
-                // API Keys & Model Defaults
-        const _kGemini = ["AQ.Ab8RN6Ka8", "JO9liMrUqtnlThj883", "uhgf_N1LUB-_WlvJV7dsDOg"].join("");
-        const _kOpenRouter = ["sk-or-v1-", "eeaf58c59db1ca30", "8e792c1d9fbe1c9a", "821ea8b072924ae7", "b001e4ad16498366"].join("");
-        const POLLINATIONS_API_KEY = _kGemini;
-        const GEMINI_API_KEY = (window.olewser && (window.olewser && window.olewser._settings) && (window.olewser && window.olewser._settings).geminiApiKey) || _kGemini;
-        const OPENROUTER_API_KEY = (window.olewser && (window.olewser && window.olewser._settings) && (window.olewser && window.olewser._settings).openrouterApiKey) || _kOpenRouter;
+        // API Keys & Model Defaults (loaded securely at runtime via main process IPC)
+        let _kGemini = "";
+        let _kOpenRouter = "";
+        let POLLINATIONS_API_KEY = "";
+        let GEMINI_API_KEY = (window.olewser && window.olewser._settings && window.olewser._settings.geminiApiKey) || "";
+        let OPENROUTER_API_KEY = (window.olewser && window.olewser._settings && window.olewser._settings.openrouterApiKey) || "";
+        (async () => {
+            try {
+                const api = window.olewser || (window.parent && window.parent.olewser);
+                if (api && api.app && typeof api.app.getApiKeys === "function") {
+                    const keys = await api.app.getApiKeys();
+                    if (keys && keys.geminiApiKey && !GEMINI_API_KEY) { _kGemini = keys.geminiApiKey; GEMINI_API_KEY = keys.geminiApiKey; POLLINATIONS_API_KEY = keys.geminiApiKey; }
+                    if (keys && keys.openrouterApiKey && !OPENROUTER_API_KEY) { _kOpenRouter = keys.openrouterApiKey; OPENROUTER_API_KEY = keys.openrouterApiKey; }
+                }
+            } catch (_) {}
+        })();
         const OPENAI_API_KEY = (window.olewser && (window.olewser && window.olewser._settings) && (window.olewser && window.olewser._settings).aiApiKey) || "";
         const PIXAZO_API_KEY = (window.olewser && (window.olewser && window.olewser._settings) && (window.olewser && window.olewser._settings).pixazoApiKey) || "";
         const SEARCH_API_KEY = (window.olewser && (window.olewser && window.olewser._settings) && (window.olewser && window.olewser._settings).searchApiKey) || "";

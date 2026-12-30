@@ -520,21 +520,27 @@
         const m = Math.floor(s / 60);
         return m + 'm ' + (s % 60) + 's';
     }
+    const INTERNAL_SRC_BASE = window.location.href.replace(/[^/\\?#]*([?#].*)?$/, '');
+    function isInternalPageUrl(url) {
+        const u = String(url || '');
+        if (u.startsWith('file://')) return true;
+        return window.location.origin && window.location.origin !== 'null' && u.startsWith(window.location.origin + '/');
+    }
     function newtabUrl() {
         const theme = state.settings.theme || 'dark';
-        return `file://${window.location.pathname.replace(/[^/\\]*$/, '')}newtab.html?theme=${theme}`.replace(/\\/g, '/');
+        return INTERNAL_SRC_BASE + 'newtab.html?theme=' + theme;
     }
     function settingsUrl() {
-        return `file://${window.location.pathname.replace(/[^/\\]*$/, '')}settings.html`.replace(/\\/g, '/');
+        return INTERNAL_SRC_BASE + 'settings.html';
     }
     function aiModeUrl(query = '') {
         const theme = state.settings.theme || 'dark';
         const q = String(query || '').trim();
-        return `file://${window.location.pathname.replace(/[^/\\]*$/, '')}aimode.html?theme=${theme}${q ? '&q=' + encodeURIComponent(q) : ''}`.replace(/\\/g, '/');
+        return INTERNAL_SRC_BASE + 'aimode.html?theme=' + theme + (q ? '&q=' + encodeURIComponent(q) : '');
     }
     function voiceLiveUrl() {
         const theme = state.settings.theme || 'dark';
-        return `file://${window.location.pathname.replace(/[^/\\]*$/, '')}voice-live.html?theme=${theme}`.replace(/\\/g, '/');
+        return INTERNAL_SRC_BASE + 'voice-live.html?theme=' + theme;
     }
 
     const QUICK_ACCESS_STORAGE_KEY = 'olewser.quickAccessSites';
@@ -1078,7 +1084,7 @@
         wv.setAttribute('disableblinkfeatures', 'WebAuthentication');
         // Add preload for local file:// URLs so they get window.olewser API
         const targetUrl = url || (isIncog ? incognitoUrl() : newtabUrl());
-        if (targetUrl.startsWith('file://') && _preloadPath) {
+        if (isInternalPageUrl(targetUrl) && _preloadPath) {
             wv.setAttribute('preload', 'file:///' + _preloadPath.replace(/\\/g, '/'));
         }
         wv.src = targetUrl;
@@ -1110,7 +1116,7 @@
     }
 
     function incognitoUrl() {
-        return 'file:///' + __dirname.replace(/\\/g, '/') + '/incognito.html';
+        return `${INTERNAL_SRC_BASE}incognito.html`;
     }
 
     function createIncognitoTab() {

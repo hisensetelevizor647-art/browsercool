@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,7 +9,242 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../ai/ai_service.dart';
 import '../ai/model_catalog.dart';
+import '../config/app_config.dart';
 import 'liquid_glass.dart';
+
+/// Lightweight Gemini Live WebSocket client matching Desktop voice-live.html
+class GeminiLiveSession {
+  WebSocket? _ws;
+  bool _connected = false;
+  bool get isConnected => _connected;
+
+  void Function(String textDelta)? onText;
+  void Function()? onTurnComplete;
+  Future<Map<String, dynamic>> Function(String name, Map<String, dynamic> args)? onToolCall;
+  void Function()? onClosed;
+
+  Future<bool> connect() async {
+    final String key = AppConfig.geminiApiKey;
+    if (key.isEmpty) return false;
+    try {
+      final String url =
+          'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=$key';
+      _ws = await WebSocket.connect(url).timeout(const Duration(seconds: 8));
+      _connected = true;
+
+      _ws!.listen(
+        (dynamic raw) async {
+          try {
+            final String text = raw is String ? raw : utf8.decode(raw as List<int>);
+            final Map<String, dynamic> msg = jsonDecode(text) as Map<String, dynamic>;
+            final dynamic sc = msg['serverContent'];
+            if (sc is Map<String, dynamic>) {
+              final dynamic mt = sc['modelTurn'];
+              if (mt is Map<String, dynamic> && mt['parts'] is List) {
+                for (final dynamic part in mt['parts'] as List<dynamic>) {
+                  if (part is Map<String, dynamic> && part['text'] is String) {
+                    onText?.call(part['text'] as String);
+                  }
+                }
+              }
+              if (sc['turnComplete'] == true) {
+                onTurnComplete?.call();
+              }
+            }
+            final dynamic tc = msg['toolCall'];
+            if (tc is Map<String, dynamic> && tc['functionCalls'] is List) {
+              final List<Map<String, dynamic>> responses = <Map<String, dynamic>>[];
+              for (final dynamic fc in tc['functionCalls'] as List<dynamic>) {
+                if (fc is Map<String, dynamic>) {
+                  final String name = (fc['name'] ?? '').toString();
+                  final Map<String, dynamic> args = fc['args'] is Map<String, dynamic>
+                      ? fc['args'] as Map<String, dynamic>
+                      : <String, dynamic>{};
+                  Map<String, dynamic> result = <String, dynamic>{'ok': true};
+                  if (onToolCall != null) {
+                    result = await onToolCall!(name, args);
+                  }
+                  responses.add(<String, dynamic>{
+                    'id': fc['id'],
+                    'name': name,
+                    'response': result,
+                  });
+                }
+              }
+              if (_ws != null && _connected && responses.isNotEmpty) {
+                _ws!.add(jsonEncode(<String, dynamic>{
+                  'toolResponse': <String, dynamic>{'functionResponses': responses},
+                }));
+              }
+            }
+          } catch (_) {}
+        },
+        onDone: () {
+          _connected = false;
+          onClosed?.call();
+        },
+        onError: (_) {
+          _connected = false;
+          onClosed?.call();
+        },
+      );
+
+      final Map<String, dynamic> setup = <String, dynamic>{
+        'setup': <String, dynamic>{
+          'model': 'models/gemini-2.5-flash-native-audio-preview-12-2025',
+          'generationConfig': <String, dynamic>{
+            'responseModalities': <String>['TEXT'],
+          },
+          'systemInstruction': <String, dynamic>{
+            'parts': <Map<String, String>>[
+              <String, String>{
+                'text': 'You are OleksandrAi, the voice assistant inside the Olewser mobile browser. Reply concisely in the user language. Use tools to open URLs, search the web, open new tabs, go back, or reload pages when asked.',
+              },
+            ],
+          },
+          'tools': <Map<String, dynamic>>[
+            <String, dynamic>{
+              'functionDeclarations': <Map<String, dynamic>>[
+                <String, dynamic>{
+                  'name': 'open_url',
+                  'description': 'Open a website URL in the browser',
+                  'parameters': <String, dynamic>{
+                    'type': 'OBJECT',
+                    'properties': <String, dynamic>{
+                      'url': <String, String>{'type': 'STRING'},
+                    },
+                    'required': <String>['url'],
+                  },
+                },
+                <String, dynamic>{
+                  'name': 'search_web',
+                  'description': 'Search the web for a query',
+                  'parameters': <String, dynamic>{
+                    'type': 'OBJECT',
+                    'properties': <String, dynamic>{
+                      'query': <String, String>{'type': 'STRING'},
+                    },
+                    'required': <String>['query'],
+                  },
+                },
+                <String, dynamic>{'name': 'new_tab', 'description': 'Open a new tab'},
+                <String, dynamic>{'name': 'go_back', 'description': 'Go back in history'},
+                <String, dynamic>{'name': 'reload_page', 'description': 'Reload current page'},
+              ],
+            },
+          ],
+        },
+      };
+      _ws!.add(jsonEncode(setup));
+      return true;
+    } catch (_) {
+      _connected = false;
+      return false;
+    }
+  }
+
+  void sendUserText(String text) {
+    if (_ws == null || !_connected) return;
+    _ws!.add(jsonEncode(<String, dynamic>{
+      'clientContent': <String, dynamic>{
+        'turns': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'role': 'user',
+            'parts': <Map<String, String>>[
+              <String, String>{'text': text},
+            ],
+          },
+        ],
+        'turnComplete': true,
+      },
+    }));
+  }
+
+  void close() {
+    _connected = false;
+    try {
+      _ws?.close();
+    } catch (_) {}
+    _ws = null;
+  }
+}
+
+/// 3D Fibonacci Dot-Sphere painter matching Desktop voice-live.html
+class _DotSpherePainter extends CustomPainter {
+  _DotSpherePainter({
+    required this.angleY,
+    required this.angleX,
+    required this.time,
+    required this.level,
+    required this.isDark,
+  });
+
+  final double angleY;
+  final double angleX;
+  final double time;
+  final double level;
+  final bool isDark;
+
+  static const int _dotCount = 220;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double baseR = math.min(size.width, size.height) * 0.36;
+    final double cx = size.width / 2;
+    final double cy = size.height / 2;
+    final double fov = baseR * 3.0;
+    final double cosY = math.cos(angleY), sinY = math.sin(angleY);
+    final double cosX = math.cos(angleX), sinX = math.sin(angleX);
+    final double golden = math.pi * (3 - math.sqrt(5));
+
+    final List<Map<String, double>> projected = <Map<String, double>>[];
+    for (int i = 0; i < _dotCount; i++) {
+      final double y = 1 - (i / (_dotCount - 1)) * 2;
+      final double rr = math.sqrt(math.max(0.0, 1 - y * y));
+      final double theta = golden * i;
+      final double x = math.cos(theta) * rr;
+      final double z = math.sin(theta) * rr;
+
+      final double ripple = math.sin(y * 5.0 + time * 2.2 + i * 0.2) * (0.028 + level * 0.13) +
+          math.cos(x * 4.0 - time * 1.6) * (0.02 + level * 0.09);
+      final double r = baseR * (1 + level * 0.22 + ripple);
+
+      final double x1 = x * cosY - z * sinY;
+      final double z1 = z * cosY + x * sinY;
+      final double y2 = y * cosX - z1 * sinX;
+      final double z2 = z1 * cosX + y * sinX;
+
+      final double scale = fov / (fov + z2 * r);
+      final double depth = (z2 + 1) * 0.5;
+      projected.add(<String, double>{
+        'sx': cx + x1 * r * scale,
+        'sy': cy + y2 * r * scale,
+        'depth': depth,
+        'hueOffset': i / _dotCount,
+      });
+    }
+
+    projected.sort((a, b) => (b['depth']!).compareTo(a['depth']!));
+    final Paint paint = Paint()..style = PaintingStyle.fill;
+    for (final Map<String, double> q in projected) {
+      final double depth = q['depth']!;
+      final double alpha = math.max(0.15, (1 - depth * 0.78) * (0.85 + level * 0.25)).clamp(0.0, 1.0);
+      final double dotSize = math.max(1.2, 2.2 - depth * 1.1 + level * 1.1);
+      final double hueOffset = q['hueOffset']!;
+      final double hue = isDark
+          ? (195 + hueOffset * 82 + math.sin(time + hueOffset * 6) * 18) % 360
+          : (215 + hueOffset * 65 + math.sin(time + hueOffset * 6) * 14) % 360;
+      final double light = isDark
+          ? (0.66 + (1 - depth) * 0.26).clamp(0.0, 1.0)
+          : (0.38 + (1 - depth) * 0.14).clamp(0.0, 1.0);
+      paint.color = HSLColor.fromAHSL(alpha, hue, isDark ? 0.92 : 0.82, light).toColor();
+      canvas.drawCircle(Offset(q['sx']!, q['sy']!), dotSize, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DotSpherePainter oldDelegate) => true;
+}
 
 /// Native Android Text-to-Speech client
 class NativeTtsService {
@@ -242,6 +479,7 @@ class LiveVoiceBubbleSheet extends StatefulWidget {
     this.speechLocaleId = 'uk_UA',
     this.pageContext,
     this.initialModel = AiModel.fast40,
+    this.onBrowserAction,
   });
 
   final AiService aiService;
@@ -251,6 +489,7 @@ class LiveVoiceBubbleSheet extends StatefulWidget {
   final String speechLocaleId;
   final String? pageContext;
   final AiModel initialModel;
+  final Future<Map<String, dynamic>> Function(String name, Map<String, dynamic> args)? onBrowserAction;
 
   @override
   State<LiveVoiceBubbleSheet> createState() => _LiveVoiceBubbleSheetState();

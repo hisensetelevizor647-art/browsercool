@@ -40,6 +40,13 @@ jobs:
         run: |
           npm ci || npm install --no-audit --no-fund
 
+      - name: Write runtime .env from secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          printf 'GEMINI_API_KEY=%s\nOPENROUTER_API_KEY=%s\n' "${GEMINI_API_KEY:-}" "${OPENROUTER_API_KEY:-}" > .env
+
       - name: Resolve build version
         id: vars
         run: |

@@ -92,6 +92,7 @@
             "artifactName": "Olewser-${version}-${arch}.dmg"
         },
         "files": [
+            ".env",
             "main.js",
             "preload.js",
             "src/**/*",

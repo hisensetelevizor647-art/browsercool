@@ -1182,6 +1182,47 @@ class _BrowserHomePageState extends State<BrowserHomePage> {
     );
   }
 
+  Future<Map<String, dynamic>> _handleVoiceBrowserAction(
+      String name, Map<String, dynamic> args) async {
+    try {
+      switch (name) {
+        case 'open_url':
+          final String url = (args['url'] ?? '').toString().trim();
+          if (url.isNotEmpty) {
+            final String target = url.startsWith('http://') || url.startsWith('https://')
+                ? url
+                : 'https://$url';
+            await _activeController?.loadRequest(Uri.parse(target));
+            return <String, dynamic>{'ok': true, 'url': target};
+          }
+          break;
+        case 'search_web':
+          final String q = (args['query'] ?? '').toString().trim();
+          if (q.isNotEmpty) {
+            final String url =
+                'https://www.google.com/search?q=${Uri.encodeComponent(q)}';
+            await _activeController?.loadRequest(Uri.parse(url));
+            return <String, dynamic>{'ok': true, 'query': q};
+          }
+          break;
+        case 'new_tab':
+          _createNewTab();
+          return <String, dynamic>{'ok': true};
+        case 'go_back':
+          if (await _activeController?.canGoBack() ?? false) {
+            await _activeController?.goBack();
+          }
+          return <String, dynamic>{'ok': true};
+        case 'reload_page':
+          await _activeController?.reload();
+          return <String, dynamic>{'ok': true};
+      }
+      return <String, dynamic>{'ok': false, 'error': 'Unknown action'};
+    } catch (e) {
+      return <String, dynamic>{'ok': false, 'error': e.toString()};
+    }
+  }
+
   void _openLiveVoiceMode() {
     showModalBottomSheet<void>(
       context: context,
@@ -1195,6 +1236,7 @@ class _BrowserHomePageState extends State<BrowserHomePage> {
           languageKey: _aiResponseLanguage.key,
           speechLocaleId: _aiResponseLanguage.speechLocaleId ?? 'uk_UA',
           initialModel: AiModel.fast40,
+          onBrowserAction: _handleVoiceBrowserAction,
         );
       },
     );

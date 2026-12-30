@@ -2599,11 +2599,9 @@ app.on('ready', async () => {
 
     const shouldOpenMainUi = pendingLaunchTargets.length > 0;
     if (!isIncognito && isFirstRun() && !shouldOpenMainUi) {
-      win.loadFile(path.join(__dirname, 'src', 'start.html'));
+      win.loadURL(getInternalUrl('src/start.html'));
     } else {
-      win.loadFile(path.join(__dirname, 'src', 'index.html'), {
-        query: { incognito: isIncognito ? '1' : '0' }
-      });
+      win.loadURL(getInternalUrl('src/index.html', `?incognito=${isIncognito ? '1' : '0'}`));
     }
 
     win.webContents.once('did-finish-load', () => {
@@ -2874,6 +2872,10 @@ app.on('ready', async () => {
   });
   ipcMain.handle('settings:getDefault', () => DEFAULT_SETTINGS);
   ipcMain.handle('app:getPreloadPath', () => path.join(__dirname, 'preload.js'));
+  ipcMain.handle('app:getApiKeys', () => ({
+    geminiApiKey: getGeminiApiKey(),
+    openrouterApiKey: (loadSettings().openrouterApiKey || process.env.OPENROUTER_API_KEY || '').trim(),
+  }));
 
   // --- i18n (System language + cached Google Translate) ---
   ipcMain.handle('i18n:getSystemLocale', () => {
@@ -2962,7 +2964,7 @@ app.on('ready', async () => {
         return '';
       };
 
-      const builtInKey = ['sk-or-v1-', 'eeaf58c59db1ca30', '8e792c1d9fbe1c9a', '821ea8b072924ae7', 'b001e4ad16498366'].join('');
+      const builtInKey = '';
       const settings = loadSettings() || {};
       const apiKey = settings.openrouterApiKey || process.env.OPENROUTER_API_KEY || readEnvKey('OPENROUTER_API_KEY') || builtInKey;
       if (!apiKey) return { ok: false, error: 'Missing OpenRouter API key.' };
@@ -3348,8 +3350,7 @@ app.on('ready', async () => {
 
   function getGeminiApiKey() {
     const settings = loadSettings();
-    const builtInGeminiKey = ['AQ.Ab8RN6Ka8', 'JO9liMrUqtnlThj883', 'uhgf_N1LUB-_WlvJV7dsDOg'].join('');
-    const key = settings.geminiApiKey || process.env.GEMINI_API_KEY || builtInGeminiKey;
+    const key = settings.geminiApiKey || process.env.GEMINI_API_KEY || '';
     console.log('[GEMINI] getGeminiApiKey:', key ? `found (${key.substring(0, 10)}...)` : 'EMPTY!');
     return key;
   }
@@ -3539,11 +3540,16 @@ Browser-action rules:
   });
 
   // Send tool response back to Gemini
-  ipcMain.handle('ai:sendGeminiToolResponse', async (_, { functionResponses }) => {
+  ipcMain.handle('ai:sendGeminiToolResponse', async (_, payload) => {
     if (!geminiWs || geminiWs.readyState !== 1) return;
-    console.log('[GEMINI] Sending tool response');
+    let list = Array.isArray(payload) ? payload : payload?.functionResponses;
+    if (list && !Array.isArray(list) && Array.isArray(list.functionResponses)) {
+      list = list.functionResponses;
+    }
+    if (!Array.isArray(list)) return;
+    console.log('[GEMINI] Sending tool response:', list.length);
     geminiWs.send(JSON.stringify({
-      toolResponse: { functionResponses }
+      toolResponse: { functionResponses: list }
     }));
   });
 
@@ -4237,6 +4243,92 @@ Browser-action rules:
   // ============================================================
   app.name = 'Olewser';
   app.setAppUserModelId(APP_ID);
+  const INTERNAL_MIME = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.mjs': 'application/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.svg': 'image/svg+xml',
+    '.ico': 'image/x-icon',
+    '.webp': 'image/webp',
+    '.woff2': 'font/woff2',
+    '.woff': 'font/woff',
+    '.mp3': 'audio/mpeg',
+    '.wav': 'audio/wav',
+  };
+  let internalServerOrigin = '';
+  let internalServer = null;
+
+  function isInternalAppUrl(rawUrl = '') {
+    const u = String(rawUrl || '');
+    return u.startsWith('file://') || (internalServerOrigin && u.startsWith(internalServerOrigin + '/'));
+  }
+
+  function getInternalUrl(relPath, query = '') {
+    const clean = String(relPath || '').replace(/^[/\\]+/, '').replace(/\\/g, '/');
+    if (internalServerOrigin) return `${internalServerOrigin}/${clean}${query || ''}`;
+    return pathToFileURL(path.join(__dirname, clean)).toString() + (query || '');
+  }
+
+  function startInternalServer() {
+    if (internalServer) return Promise.resolve(internalServerOrigin);
+    const preferredPort = 45781;
+    return new Promise((resolve) => {
+      const server = http.createServer((req, res) => {
+        try {
+          const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
+          const decodedPath = decodeURIComponent(reqUrl.pathname || '/');
+          const relPath = decodedPath.replace(/^\/+/, '') || 'src/index.html';
+          const rootDir = path.resolve(__dirname);
+          const fullPath = path.resolve(rootDir, relPath);
+          if (!fullPath.startsWith(rootDir)) {
+            res.writeHead(403);
+            res.end('Forbidden');
+            return;
+          }
+          fs.readFile(fullPath, (err, data) => {
+            if (err) {
+              res.writeHead(404);
+              res.end('Not found');
+              return;
+            }
+            const ext = path.extname(fullPath).toLowerCase();
+            res.writeHead(200, {
+              'Content-Type': INTERNAL_MIME[ext] || 'application/octet-stream',
+              'Cache-Control': 'no-store',
+            });
+            res.end(data);
+          });
+        } catch {
+          res.writeHead(400);
+          res.end('Bad request');
+        }
+      });
+
+      const onListen = () => {
+        const addr = server.address();
+        if (addr && typeof addr === 'object') {
+          internalServerOrigin = `http://127.0.0.1:${addr.port}`;
+        }
+        internalServer = server;
+        resolve(internalServerOrigin);
+      };
+
+      server.once('error', (err) => {
+        if (err && err.code === 'EADDRINUSE') {
+          server.listen(0, '127.0.0.1', onListen);
+        } else {
+          resolve('');
+        }
+      });
+      server.listen(preferredPort, '127.0.0.1', onListen);
+    });
+  }
+
   function attachMediaPermissions(sess) {
     if (!sess || typeof sess.setPermissionRequestHandler !== 'function') return;
     const allowed = ['media', 'microphone', 'audio', 'audioCapture', 'mediaKeySystem', 'display-capture', 'clipboard-read', 'clipboard-write', 'fullscreen', 'pointerLock'];
@@ -4246,31 +4338,39 @@ Browser-action rules:
     if (typeof sess.setPermissionCheckHandler === 'function') {
       sess.setPermissionCheckHandler((webContents, permission) => allowed.includes(permission));
     }
+    if (typeof sess.setDevicePermissionHandler === 'function') {
+      sess.setDevicePermissionHandler(() => true);
+    }
   }
 
   let _sysMicsCache = { ts: 0, list: [] };
-  ipcMain.handle('audio:listSystemMics', async () => {
-    if (process.platform !== 'win32') return [];
+  function querySystemMicsWindows() {
+    if (process.platform !== 'win32') return Promise.resolve([]);
     const now = Date.now();
-    if (now - _sysMicsCache.ts < 3000 && _sysMicsCache.list.length) return _sysMicsCache.list;
-    try {
-      const { execFile } = require('child_process');
-      const list = await new Promise((resolve) => {
+    if (now - _sysMicsCache.ts < 30000 && _sysMicsCache.list.length) return Promise.resolve(_sysMicsCache.list);
+    return new Promise((resolve) => {
+      try {
+        const { execFile } = require('child_process');
         execFile('powershell.exe', [
           '-NoProfile', '-NonInteractive', '-Command',
           "Get-PnpDevice -Class AudioEndpoint -Status OK | Where-Object { $_.InstanceId -match '0\\.0\\.1\\.' } | Select-Object -ExpandProperty FriendlyName"
-        ], { windowsHide: true, timeout: 4000 }, (err, stdout) => {
-          if (err || !stdout) return resolve([]);
-          resolve(String(stdout).split(/\r?\n/).map(s => s.trim()).filter(Boolean));
+        ], { windowsHide: true, timeout: 15000 }, (err, stdout) => {
+          if (err || !stdout) return resolve(_sysMicsCache.list || []);
+          const list = String(stdout).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          _sysMicsCache = { ts: Date.now(), list };
+          resolve(list);
         });
-      });
-      _sysMicsCache = { ts: now, list };
-      return list;
-    } catch { return []; }
-  });
+      } catch {
+        resolve(_sysMicsCache.list || []);
+      }
+    });
+  }
+  ipcMain.handle('audio:listSystemMics', async () => querySystemMicsWindows());
 
+  await startInternalServer();
   attachMediaPermissions(session.defaultSession);
   app.on('session-created', (sess) => attachMediaPermissions(sess));
+  querySystemMicsWindows().catch(() => {});
   await bootstrapCustomExtensions();
   createWindow();
 });
