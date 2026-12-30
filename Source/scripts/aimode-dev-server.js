@@ -124,7 +124,7 @@ async function handleChatProxy(req, res) {
       ? [requestedModel, ...fallbackChains[mode].filter(m => m !== requestedModel)]
       : [...fallbackChains[mode]];
 
-    const builtInKey = ['sk-or-v1-', 'eeaf58c59db1ca30', '8e792c1d9fbe1c9a', '821ea8b072924ae7', 'b001e4ad16498366'].join('');
+    const builtInKey = '';
     const apiKey = process.env.OPENROUTER_API_KEY || readEnvKey('OPENROUTER_API_KEY') || builtInKey;
     if (!apiKey) return sendJson(res, 500, { ok: false, error: 'Missing OpenRouter API key.' });
 

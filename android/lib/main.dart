@@ -1192,7 +1192,7 @@ class _BrowserHomePageState extends State<BrowserHomePage> {
             final String target = url.startsWith('http://') || url.startsWith('https://')
                 ? url
                 : 'https://$url';
-            await _activeController?.loadRequest(Uri.parse(target));
+            await _webViewController.loadRequest(Uri.parse(target));
             return <String, dynamic>{'ok': true, 'url': target};
           }
           break;
@@ -1201,20 +1201,20 @@ class _BrowserHomePageState extends State<BrowserHomePage> {
           if (q.isNotEmpty) {
             final String url =
                 'https://www.google.com/search?q=${Uri.encodeComponent(q)}';
-            await _activeController?.loadRequest(Uri.parse(url));
+            await _webViewController.loadRequest(Uri.parse(url));
             return <String, dynamic>{'ok': true, 'query': q};
           }
           break;
         case 'new_tab':
-          _createNewTab();
+          await _newTab();
           return <String, dynamic>{'ok': true};
         case 'go_back':
-          if (await _activeController?.canGoBack() ?? false) {
-            await _activeController?.goBack();
+          if (await _webViewController.canGoBack()) {
+            await _webViewController.goBack();
           }
           return <String, dynamic>{'ok': true};
         case 'reload_page':
-          await _activeController?.reload();
+          await _webViewController.reload();
           return <String, dynamic>{'ok': true};
       }
       return <String, dynamic>{'ok': false, 'error': 'Unknown action'};
